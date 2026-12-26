@@ -1,18 +1,30 @@
 module Garage2NCC
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import Garage.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import Garage.Services.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import Garage.Aftermarket.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import VehicleCore.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import VehicleCore.Schema.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import VehicleCore.Internal.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import NightCityCustoms.*
 
 // Garage 2 explicitly discovers the leaf class of an add-on. Let Aftermarket
 // own the menus, cart, economy and persistence. Resolve fitment before Begin
 // snapshots the categories. No Garage or Vehicle Core script is overwritten.
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public class NccAftermarket extends AftermarketAddon {
   private let framing: ref<NccGarageFraming>;
+
+  // Garage 2.0 can discover both classes. Its replacement pass skips the
+  // declaring instance, so only the inherited service handles Parts.
+  public func Replaces() -> CName { return n"aftermarket"; }
 
   public func OnVisitStart(ctx: ref<GarageContext>) -> Void {
     let visit = GarageSystem.Get().Visit();
@@ -30,16 +42,35 @@ public class NccAftermarket extends AftermarketAddon {
   }
 }
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 @addField(VehicleObject)
 public let nccGarageFit: ref<NccGarageFit>;
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public abstract class NccGarageCar extends VehicleCar {
+  // A later-loading copy of public NCC 2.99.17 can replace the split
+  // catalog. Do not enter its oversized switch on a visit or a respawn.
+  public static func CatalogReady() -> Bool {
+    // REDscript emits static methods as fully qualified global functions.
+    return IsDefined(Reflection.GetGlobalFunction(n"NightCityCustoms.NCC_VariantData::Parts_25_Row0;"));
+  }
+
   public static func Prepare(visit: ref<GarageVisit>) -> Bool {
     if !IsDefined(visit) || !IsDefined(visit.vehicle) { return false; }
     let v = visit.vehicle;
     let entry = VehicleInstances.EntryOf(v);
     let car = IsDefined(entry) ? entry.car as NccGarageCar : null;
-    if !IsDefined(car) || car.schema.recordId != v.GetRecordID() { return false; }
+    if !IsDefined(car) { return false; }
+    if !NccGarageCar.CatalogReady() {
+      ModLog(n"Garage2NCC", "Parts unavailable. Let Garage2-NCC-Public win the NCC_VariantData.reds conflict.");
+      visit.context.hasSchema = false;
+      return false;
+    }
+    // Never let an appearance shared with a quest vehicle open its catalog.
+    if car.schema.recordId != v.GetRecordID() || !VehicleCoreApi.AtLeast("2.0.0") {
+      visit.context.hasSchema = false;
+      return false;
+    }
     if !VehicleCoreApi.IsCustomizable(v) { visit.context.hasSchema = false; return false; }
     let instances = VehicleInstances.Get();
     if !IsDefined(instances) || !instances.IsActive() { return false; }
@@ -89,6 +120,7 @@ public abstract class NccGarageCar extends VehicleCar {
     if !IsDefined(v) || v.GetRecordID() != this.schema.recordId { return; }
     let memory = NccGarageMemory.Get();
     if !IsDefined(v.nccGarageFit) && (!IsDefined(memory) || !memory.Known(v.GetRecordID())) { return; }
+    if !NccGarageCar.CatalogReady() { return; }
     this.Bind(v, live);
     v.nccGarageFit.Render(v, ctx);
   }
@@ -96,6 +128,7 @@ public abstract class NccGarageCar extends VehicleCar {
 
 // Only remember which records need a rebuild on a fresh spawn. All selections
 // belong to Vehicle Core. Don't build the NCC menu on every passing car.
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public class NccGarageMemory extends ScriptableSystem {
   private persistent let fitted: array<TweakDBID>;
   public static func Get() -> ref<NccGarageMemory> {
@@ -117,6 +150,7 @@ public class NccGarageMemory extends ScriptableSystem {
   }
 }
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public class NccGarageSpawn extends DelayCallback {
   public let v: wref<VehicleObject>;
   public func Call() -> Void {
@@ -139,6 +173,7 @@ public class NccGarageSpawn extends DelayCallback {
 }
 // Begin installed-only spawn checks
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public class NccGarageSettle extends DelayCallback {
   private let vehicle: wref<VehicleObject>;
 

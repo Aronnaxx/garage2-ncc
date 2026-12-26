@@ -1,9 +1,11 @@
 module Garage2NCC
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 import NightCityCustoms.*
 
 // Cache the host's footprint before any kit or individual part has rendered.
 // Wheel labels and the ordinal numbers on rim and tyre often do not match.
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public class NccGarageWheel extends IScriptable {
   public let rim: String;
   public let tyre: String;
@@ -16,7 +18,7 @@ public class NccGarageWheel extends IScriptable {
   private let stockScale: Vector3;
   private let twinSpan: Float;
 
-  public static func Collect(fit: ref<NccGarageFit>, v: ref<VehicleObject>, spec: ref<NCC_VehicleSpec>) -> array<ref<NccGarageWheel>> {
+  public static func Collect(fit: ref<NccGarageFit>, v: ref<VehicleObject>) -> array<ref<NccGarageWheel>> {
     let result: array<ref<NccGarageWheel>>;
     if IsDefined(v as BikeObject) { return result; }
     let record = NCC_PartsEngine.RecordIdOf(v);
@@ -25,17 +27,17 @@ public class NccGarageWheel extends IScriptable {
     let side: String = fields[10];
     let positive = NCC_RimFit.PositiveSide(record, side);
     for c in v.GetComponents() {
-      let corner = NccGarageWheel.Corner(fit, v, spec, record, positive, c as MeshComponent);
+      let corner = NccGarageWheel.Corner(fit, v, record, positive, c as MeshComponent);
       if IsDefined(corner) { ArrayPush(result, corner); }
     }
     return result;
   }
 
-  private static func Corner(fit: ref<NccGarageFit>, v: ref<VehicleObject>, spec: ref<NCC_VehicleSpec>, record: String, positive: Bool, r: ref<MeshComponent>) -> ref<NccGarageWheel> {
+  private static func Corner(fit: ref<NccGarageFit>, v: ref<VehicleObject>, record: String, positive: Bool, r: ref<MeshComponent>) -> ref<NccGarageWheel> {
     if !IsDefined(r) || !r.IsEnabled() { return null; }
     let nm = NameToString(r.GetName());
     if !NCC_RimFit.IsRimCompName(nm) || NCC_RimFit.NomadCover(record, nm) { return null; }
-    if IsDefined(spec) && spec.IsExcludedRimComp(record, nm, ResRef.ToString(NCC_PartsEngine.MeshCompResRef(r))) { return null; }
+    if NccGarageStock.ExcludeRim(record, nm) { return null; }
     let rh = NCC_PartsEngine.MeshCompHash(r);
     if rh == 0ul { return null; }
     let t = NCC_RimFit.AxleTyre(v, StrLower(nm));

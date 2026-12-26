@@ -14,6 +14,12 @@ import Garage.Aftermarket.*
 import Garage.Vehicle.*
 import Garage.UI.*
 
+// Test-only guard for public NCC and Lab. Reject an unrelated game lock.
+@addMethod(SaveLocksManager)
+public func NccGarageHasTestLock() -> Bool {
+  return ArrayContains(this.m_saveLocks, n"NCCTest");
+}
+
 // Temporary dev project, never included in the installable zip.
 public class NccGarageQA extends ScriptableSystem {
   private let car: wref<VehicleObject>;
@@ -28,9 +34,10 @@ public class NccGarageQA extends ScriptableSystem {
   private let patches: Int32;
   private let changes: Int32;
 
-  private func Safe() -> Bool {
+  public func Safe() -> Bool {
     let s = NCC_System.Get(this.GetGameInstance());
-    return IsDefined(s) && s.DevLocked() && s.IsTestSavingLocked();
+    let locks = GameInstance.GetScriptableSystemsContainer(this.GetGameInstance()).Get(n"SaveLocksManager") as SaveLocksManager;
+    return IsDefined(s) && IsDefined(locks) && locks.NccGarageHasTestLock() && s.IsTestSavingLocked();
   }
 
   public func Registry() -> String {

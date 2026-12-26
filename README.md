@@ -2,14 +2,22 @@
 
 Bring [Night City Customs (NCC)](https://github.com/Aronnaxx/night-city-customs) parts into **Garage → Parts** in Cyberpunk 2077. Preview a new set of wheels, fit a wing or change interior trim before checking out through Garage.
 
-[Build and install](#build-and-install) · [Fitment and camera results](docs/TESTING.md) · [Vehicle list](Garage2-NCC-source/data/vehicles.json) · [NCC guide](https://aronnaxx.github.io/night-city-customs/)
+[Install the release candidate](docs/INSTALL.md) · [Fitment and camera results](docs/TESTING.md) · [Vehicle list](Garage2-NCC-source/data/vehicles.json) · [NCC guide](https://aronnaxx.github.io/night-city-customs/)
 
-![A Quadra Type-66 with a fitted rear wing at Scrap](docs/images/type-66.png)
+![A Quadra Type-66 with a fitted rear wing at Scrap](docs/images/type-66-v05.png)
 
 > [!IMPORTANT]
-> **v0.4 is an experimental add-on.** It requires [Garage 2](https://www.nexusmods.com/cyberpunk2077/mods/30297) and NCC. The in-game tests used **NCC Lab 2.99.26**. The [public NCC snapshot](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013) documents 2.99.17. Compatibility with that snapshot remains unverified.
+> **v0.5 is a release candidate for testing on a separate profile and disposable save.** It targets [Garage 2](https://www.nexusmods.com/cyberpunk2077/mods/30297) and [public NCC 2.99.17](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013). Use the four NCC packages from that snapshot. Let the expansion win the **one** catalog file conflict in Vortex.
 >
-> Missing dependencies can prevent REDscript from compiling. The bridge also uses [VehicleCore internals](https://github.com/CyanideX/GarageWiki/blob/main/VC-API.md#the-promise), which can change between 2.x versions.
+> This is an independent expansion for existing vehicles. Garage and Vehicle Core are separate downloads. The adapter uses [Vehicle Core internals](https://github.com/CyanideX/GarageWiki/blob/main/VC-API.md#the-promise) that can change between releases.
+
+## Get started
+
+1. Follow the [requirements and build instructions](docs/INSTALL.md). Use the `Garage2-NCC-Public-v0.5.zip` produced by `tools/nexus.py`. The GitHub source download contains development files.
+2. Enable **Aftermarket** in Garage. Park an owned vehicle on the service deck and open **Parts**.
+3. Preview a change and check the total before buying. Select **Factory** to reset a slot. If a kit supplies the same piece, check the kit slot too.
+
+Existing standalone NCC builds stay separate. Avoid applying both menus to the same component.
 
 ## What you can change
 
@@ -25,30 +33,14 @@ Garage handles the cart, prices, ownership and checkout. The add-on changes visi
 
 The same Cargo Mk.4 preview at Scrap. Across 77 matched Mackinaw previews, the largest outward rim offset dropped from **374.4 mm to 6.5 mm**. [See all eight comparisons](docs/TESTING.md#wheel-fit).
 
-## Build and install
+## What changed in v0.5
 
-The tested profile used Cyberpunk 2077 2.51 with Phantom Liberty. Install the dependencies separately.
+- The add-on now recognizes the public NCC catalog. It splits large lookup functions without changing the ordered parts list, which fixes a crash opening the Thorton Galena.
+- Vehicle Core registrations use real stock appearances. The adapter checks the vehicle record again before building the list, so two vehicles with a shared appearance cannot swap catalogs.
+- Garage discovers a single replacement for its built-in Aftermarket service. The scripts stay inactive when the required modules are absent.
+- The public package uses the 356 fitted wing and skirt meshes in the pinned VanillaSlotsUniversal archive. It ships no second set of meshes.
 
-- Garage 2.0.0, Vehicle Core 2, XUtils 2 and the [Garage requirements](https://github.com/CyanideX/GarageWiki#requirements)
-- NCC Lab 2.99.26, VanillaSlots 0.11, VanillaSlotsBoltOns, VanillaSlotsUniversal, the NCC paint and parts archives and their dependencies
-
-This integration [subclasses Garage's Aftermarket service](https://github.com/CyanideX/GarageWiki/blob/main/GC-Services.md#replacing-a-built-in-addon). Use one replacement for that service at a time.
-
-Run these commands with Git and Python 3.10 or newer. The build uses the Python standard library and the fitted mesh archive in this repository.
-
-```sh
-git clone --branch v0.4 https://github.com/Aronnaxx/garage2-ncc.git
-cd garage2-ncc
-python Garage2-NCC-source/tools/check.py
-python Garage2-NCC-source/tools/package.py
-```
-
-1. Back up your save and close the game.
-2. Install **`Garage2-NCC-v0.4.zip`** from the repository root through Vortex. Use the ZIP made by the packaging script. GitHub's source download also contains tests and development files.
-3. Disable earlier versions of this add-on, including any v0.2 camera folders. Keep the dependencies enabled, deploy and enable **Aftermarket** in Garage.
-4. Take an owned car or motorcycle to a Garage location. Open **Parts**, preview a change, then cancel or check out.
-
-Choose **Factory** to reset a slot. If a part stays visible, check whether a kit also supplies it. Existing standalone NCC builds stay separate. Avoid applying changes from both menus to the same components.
+[Garage author guide and integration notes](docs/COMPATIBILITY.md) · [Test results and remaining checks](docs/TESTING.md)
 
 ## Project map
 
@@ -57,7 +49,7 @@ Choose **Factory** to reset a slot. If a part stays visible, check whether a kit
 | [Runtime scripts](Garage2-NCC-source/r6/scripts/Garage2NCC) | Garage integration, part selection, camera framing, wheel fitting and generated vehicle classes |
 | [Fitted archive](Garage2-NCC-source/archive/pc/mod) | 356 NCC wing and skirt meshes for the matching vehicles |
 | [Data](Garage2-NCC-source/data) | Registry, wheel dimensions, camera routes and measured results |
-| [Tools](Garage2-NCC-source/tools) | Offline checks, table generators and the Vortex packager |
+| [Tools](Garage2-NCC-source/tools) | Offline checks, generators and separate public and Lab packagers |
 | [Testing notes](docs/TESTING.md) | Coverage, limits and instructions for checking a new build |
 
 ## Credits

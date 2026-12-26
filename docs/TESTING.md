@@ -2,6 +2,41 @@
 
 [Back to the project](../README.md) · [Player vehicle results](../Garage2-NCC-source/data/wheel-players.csv) · [Wheel comparison](../Garage2-NCC-source/data/wheel-comparison.csv) · [Camera routes](../Garage2-NCC-source/data/native-routes.csv)
 
+## v0.5 public release candidate
+
+[Per-vehicle results](../Garage2-NCC-source/data/v05-public.csv) · [Integration notes](COMPATIBILITY.md) · [Installation](INSTALL.md)
+
+The public test used Cyberpunk 2077 2.51 with Phantom Liberty, Garage 2.0.0, Vehicle Core 2.0.0, XUtils 2.0.1, public NCC 2.99.17 and its matching VanillaSlots stack.
+
+| Check | Result |
+| --- | --- |
+| Vehicle Core's live diagnostic dump | All 1,198 expansion classes registered alongside 25 other cars. No expansion diagnostics for missing components, meshes or invalid definitions. |
+| Parts on stock player vehicles | 11,986 previews across 11,341 slots on 71 cars and 15 motorcycles. Zero preview failures. The adapter filtered 114 incompatible candidates before listing. |
+| Wheel fit on cars | 3,671 previews, 14,910 corners measured, 1,908 opposite-order comparisons. No extra treads, negative radial overlap, order differences or undo failures. |
+| Rim lip offset at changed corners | −6.0 to +9.9 mm relative to the tire bead, within the 12 mm test tolerance. |
+| Ownership | All 547 stock expansion records present on the profile's Garage vehicle list appeared in the game's unlocked list. The ownership grant was confined to a save-locked test session after the manual checkpoint. |
+| In-game summons | Three Yaiba Kusanagi variants, the Thorton Galena and the Type-66 were recalled through XUtils. All five had four Parts sections. The recalled Type-66 retained its purchased bumper. |
+| Camera routing | 26 points at each of 19 garages matched the published table. The Galena hood and rim cameras were also opened at Sunset Auto and Dakota's Garage. |
+| Other car pack | The Pagani Huayra BC opened its original five sections. It retained its own schema and no NCC fit object attached. |
+| Checkout | The Type-66 front bumper cost €$2,935. Garage rejected an over-budget quote and a repeated purchase request. The wallet changed by the quoted amount once. |
+| Persistence | Three repeat spawns, a new manual save, process exit, restart and a fresh spawn all retained the same purchased bumper. Two original pieces were still visible at the one-second check. They were hidden by 3.5 seconds and stayed hidden at 7 and 10 seconds. |
+
+### Package and dependency checks
+
+The public upload contains seven add-on scripts and one replacement NCC catalog. Its SHA-256 on the test machine was `e9dccc98225187db33ae1c6c2e1eb5da2a7a9eca4ce3c06fd109d5cb6fc90da0`. Installing twice and removing it in a temporary tree restored the four dependency packages byte for byte. The generated catalog preserves all 40,609 ordered entries.
+
+Ten REDscript compilations passed. The minimal public profile had zero warnings. The populated public and Lab profiles, each with and without the QA probe, had six warnings from unrelated scripts. Five absent-module profiles produced no expansion vehicle classes or Aftermarket replacement. When a dependency also prevents Garage itself from loading, those tests omit Garage too.
+
+The live runs used a populated profile with a save-lock probe. Its existing fitted archive duplicated resources already in the tested Universal package. The archive indexes and all 356 fitted resources matched. Only the public scripts are in the upload. The minimal profile was compiled offline.
+
+### Limits
+
+The player results cover one appearance per record. They do not cover every color, kit, tire and garage combination. The quest hologram APC offered parts on its red appearance and no options on another appearance. Four destroyed records were already ineligible in the earlier run. Stock registrations are not a count of purchasable cars.
+
+Base-game-only play, driving clearance under steering and compression, and an in-game test on a minimal profile remain unverified. The [official author checker](COMPATIBILITY.md#checking-a-new-build) was unavailable. Recheck the adapter after dependency updates.
+
+## Earlier runs on NCC Lab
+
 The runs below used Cyberpunk 2077 2.51 with Phantom Liberty, Garage 2.0.0 and NCC Lab 2.99.26. Each run covered a different change. The counts refer to stock vehicle records. Multiple records can share a body, model or appearance.
 
 | Version | Test | Coverage |
@@ -60,7 +95,7 @@ The [original parts sweep](../Garage2-NCC-source/data/validation.csv) covered 1,
 
 In the v0.1 checkout test, Garage charged the quoted €$2,935 for a Type-66 front bumper. Vehicle Core restored the bumper on respawn. Three additional spawns kept the fitted pieces visible and both stock pieces hidden through ten seconds of observation each. The session used a save lock, so this only establishes that the purchase survived respawning within that session.
 
-The v0.4 results cover one observed appearance per player record. Visual inspections sampled specific combinations. No run covered every possible vehicle, part, appearance and garage combination. Driving clearance and saved-game reloads still need separate checks.
+The v0.4 results cover one observed appearance per player record. Visual inspections sampled specific combinations. No run covered every possible vehicle, part, appearance and garage combination. The v0.5 run above covers a saved-game reload.
 
 ## Reproduce the offline checks
 
@@ -68,13 +103,13 @@ Run from the repository root using Python 3.10 or newer.
 
 ```sh
 python Garage2-NCC-source/tools/check.py
-python Garage2-NCC-source/tools/package.py
+python Garage2-NCC-source/tools/test_nexus.py
 ```
 
-The checker compares the generated scripts with their inputs, matches the archive index to the [mesh manifest](../Garage2-NCC-source/data/fit-meshes.txt), checks the recorded results and builds the ZIP twice. These commands read the published snapshots and require no game installation. They do not launch Cyberpunk or compile REDscript.
+Use the [public build instructions](INSTALL.md#building-from-source) for the additional test with the pinned NCC checkout. The checker compares the generated scripts with their inputs, matches the archive index to the [mesh manifest](../Garage2-NCC-source/data/fit-meshes.txt), checks the recorded results and builds the ZIP twice. These commands read the published snapshots and require no game installation. They do not launch Cyberpunk or compile REDscript.
 
 The Windows v0.4 package contained seven scripts and one archive. Its SHA-256 was `5c345beba250d4f07138c878d1a17ce7dd24140a40503349ae6c35d7b9646cdc`. Compression libraries can produce different ZIP bytes.
 
 To regenerate only the tables, run `python Garage2-NCC-source/tools/roster.py` and `python Garage2-NCC-source/tools/wheel_bounds.py`. The inputs are the stock vehicle snapshot, body dimensions in `cameras.py` and mesh extents for 300 wheels. The packager uses the checked-in fitted archive and refuses to replace a different ZIP.
 
-The [development probe](../Garage2-NCC-source/test/r6/scripts/Garage2NCCQA/Probe.reds) uses NCC Lab's test environment and save locks. Keep it outside a normal install. The packaging script excludes that entire test tree.
+The [development probe](../Garage2-NCC-source/test/r6/scripts/Garage2NCCQA/Probe.reds) requires an explicit NCC test save lock. Keep it outside a normal install. The packaging script excludes that entire test tree.

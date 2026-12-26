@@ -1,4 +1,4 @@
-"""Check the published v0.4 snapshots, generated scripts and package offline."""
+"""Check the release sources, published snapshots and ZIP offline."""
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -7,7 +7,7 @@ import struct
 
 import cameras
 import package
-from roster import DATA, OUT, SRC, classes, fnv, tdb
+from roster import DATA, GATE, OUT, SRC, classes, fnv, tdb
 import wheel_bounds
 
 
@@ -32,11 +32,20 @@ def registry():
     assert (OUT / "Vehicles.reds").read_bytes() == classes(cars)
     assert (OUT / "Bounds.reds").read_bytes() == wheel_bounds.generate()
     audit = by_record("validation", names)
+    looks = json.loads((DATA / "base-looks.json").read_bytes())
+    assert looks.keys() == names
+    counts = Counter(looks.values())
+    valid = {(r["template"], r["look"]) for r in audit.values() if r["look"]}
+    valid.update((r["template"], r["look"]) for r in table("additional-looks"))
     observed = by_record("native-records", names)
     assert sum(row["status"] == "destroyed" for row in audit.values()) == 4
     assert {cameras.profile(car) for car in cars} == set(cameras.sizes)
     for car in cars:
         record = car["record"]
+        assert (car["template"], looks[record]) in valid, (record, looks[record])
+        observed_name = audit[record]["look"]
+        if car["player"] or counts[observed_name] == 1:
+            assert looks[record] == observed_name, (record, observed_name)
         assert car["key"] == audit[record]["key"] == f"nccg_{tdb(record):010x}", record
         assert fnv(car["template"]) == int(car["hash"]), record
         assert car["player"] == (record.startswith("Vehicle.v_") and "_player" in record)
@@ -102,6 +111,14 @@ def runtime():
     for path in OUT.glob("*.reds"):
         code = path.read_bytes()
         assert not any(marker in code for marker in (b"NccGarageQA", b"DevLocked", b"IsTestSavingLocked"))
+        assert not code.startswith(b"\xef\xbb\xbf")
+        lines = code.decode("utf-8").splitlines()
+        for i, line in enumerate(lines):
+            if line.startswith(("import ", "public ", "private ", "protected ", "@addField")):
+                before = i - 2 if lines[i - 1].startswith("@addField") else i - 1
+                assert lines[before] == GATE, (path.name, i + 1, line)
+        if path.name != "Bridge.reds":
+            assert not any(line.startswith("import VehicleCore.Internal") for line in lines)
     paths = (DATA / "fit-meshes.txt").read_text(encoding="utf-8").splitlines()
     archive = (SRC / package.FIT).read_bytes()
     assert archive[:4] == b"RDAR"
@@ -114,7 +131,25 @@ def runtime():
     data = package.build()
     assert data == package.build()
     print(f"{count} fitted meshes and {len(installed)} runtime files checked")
-    print("ZIP SHA-256", sha256(data).hexdigest())
+    print("Development ZIP SHA-256", sha256(data).hexdigest())
+
+
+def public_results(players):
+    rows = by_record("v05-public", players)
+    for name, row in rows.items():
+        assert row["kind"] == players[name] and row["appearance"], name
+        assert int(row["component_previews"]) >= int(row["slots"]) > 0, name
+        for metric in ("failures", "extra_treads", "mismatches", "gaps", "beyond", "order_diff", "undo_diff"):
+            assert int(row[metric]) == 0, (name, metric)
+        if int(row["changes"]):
+            assert -12 <= float(row["minimum"]) <= float(row["maximum"]) <= 12, name
+    def total(key):
+        return sum(int(row[key]) for row in rows.values())
+    assert (total("component_previews"), total("slots"), total("patches")) == (11986, 11341, 43993)
+    assert (total("previews"), total("samples"), total("reversed_pairs")) == (3671, 14910, 1908)
+    assert (total("wings"), total("skirts")) == (501, 53)
+    print(f"Public v0.5, {len(rows)} records, {total('component_previews')} component previews, "
+          f"{total('samples')} corner measurements")
 
 
 if __name__ == "__main__":
@@ -123,4 +158,5 @@ if __name__ == "__main__":
     roster = registry()
     camera_checks()
     wheel_checks(roster)
+    public_results(roster)
     runtime()

@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 SRC = Path(__file__).resolve().parents[1]
-OUTPUT = SRC.parent / "Garage2-NCC-v0.4.zip"
+OUTPUT = SRC.parent / "Garage2-NCC-v0.5.zip"
 SCRIPTS = ("Bridge", "Fit", "Framing", "Specials", "Vehicles", "Bounds", "Wheels")
 FIT = "archive/pc/mod/Garage2NCCFit.archive"
 FILES = [FIT] + [f"r6/scripts/Garage2NCC/{name}.reds" for name in SCRIPTS]

@@ -21,7 +21,11 @@ def tdb(record):
     return zlib.crc32(record.encode()) | (len(record) << 32)
 
 
+GATE = '@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))'
+
+
 def classes(vehicles):
+    looks = json.loads((DATA / "base-looks.json").read_bytes())
     lines = [
         "// Generated from the stock TweakDB indexes by tools/roster.py.",
         "module Garage2NCC",
@@ -30,16 +34,16 @@ def classes(vehicles):
     for car in vehicles:
         key, record = car["key"], car["record"]
         label = json.dumps(car["label"], ensure_ascii=False)
-        # The sentinel keeps Vehicle Core from selecting a different record
-        # that shares the same appearance. The visit binds by record ID.
+        # Shared appearances let Vehicle Core distinguish aliases by record.
         lines.extend([
+            GATE,
             f"public class Car_{key} extends NccGarageCar {{",
             "  public func Build() -> Void {",
-            f'    this.Car(n"{key}", {label}, t"{record}", n"nccg_by_record");',
+            f'    this.Car(n"{key}", {label}, t"{record}", n"{looks[record]}");',
             cameras.registration(cameras.profile(car)),
             "  }", "}",
         ])
-    # v0.4 was built on Windows. Preserve those bytes on every platform.
+    # Preserve the Windows build bytes on every platform.
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
 
 
