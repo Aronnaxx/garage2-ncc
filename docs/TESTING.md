@@ -2,6 +2,29 @@
 
 [Back to the project](../README.md) · [Player vehicle results](../Garage2-NCC-source/data/wheel-players.csv) · [Wheel comparison](../Garage2-NCC-source/data/wheel-comparison.csv) · [Camera routes](../Garage2-NCC-source/data/native-routes.csv)
 
+## v0.6 public beta
+
+[Road and spawn measurements](../Garage2-NCC-source/data/v06-road.json) · [Installation](INSTALL.md)
+
+**What changed.** A fresh car could report enabled panels before the game finished loading its wheel meshes. The add-on now waits half a second after attachment before restoring saved parts. A visit to a parked car still prepares the menu immediately. Garage's own previews, prices and saved choices remain in control.
+
+**Isolated installation.** Cyberpunk 2077 2.51 with Phantom Liberty loaded the public ZIP, its pinned NCC packages and the Garage stack on a separate installation. CET, a local instrumentation harness and a save-lock probe were present for measurement. There was no Lab archive, extra car pack or QA code in the public ZIP. Vehicle Core registered all 1,198 records. Garage reported 19 garages and zero broken locations. TweakXL logged 340 unresolved definitions from VanillaSlots for absent records outside this roster.
+
+**Type-66 bumper.** On v0.5, the two original front pieces reappeared for about 1.5 seconds on three consecutive spawns. On v0.6, five fresh spawns of Jen Rowley from the same purchase checkpoint showed the selected bumper at 1.20–1.28 seconds. Neither original reappeared in any sampled frame after that through 5.8 seconds. This measures component visibility from the first fitted frame. It does not guarantee an instant change from the factory appearance.
+
+**Driving.** The game's autonomous driver ran with vehicle physics enabled on the road near Sunset Auto. We sampled the wheel transforms relative to the car body and checked the rim lips against the tire beads while steering and compressing the suspension. The first run for each fitted vehicle used a new spawn. All four corners stayed enabled on every run.
+
+| Car and setup | Distance | Peak steering angle | Wheel travel relative to body | Rim lip offset |
+| --- | ---: | ---: | ---: | ---: |
+| Galena with R049 rims and U058 tires, two runs | 49.6 / 55.4 m | 16.2° | 77.4 mm | +2 mm |
+| Mackinaw, factory | 58.0 m | 13.9° | 148.9 mm | +6 to +12 mm |
+| Mackinaw, Cargo Mk.4 | 57.0 m | 13.8° | 141.8 mm | +2 to +12 mm |
+| Type-66 with purchased bumper | 64.9 m | 14.5° | 73.2 mm | −5 to +6 mm |
+
+The fitted Galena and Mackinaw kept their original tire widths and diameters. Rim and tire centers stayed within 0.21 mm of alignment perpendicular to the axle, and all measured beads retained positive radial overlap. These are sampled road runs, not a full-lock or full-travel collision test for every fender, kit, appearance and garage. The full player sweep below is from v0.5. Base-game-only play is unverified.
+
+The public ZIP had SHA-256 `76ee79ed9c930964cdd836a885111687c602e23a7acc165bf9e11b338aa10c97`. All ten compiler profiles passed again. The isolated public compilation had zero warnings. The four populated configurations each had six unrelated warnings. All five missing-module builds stayed inactive. Reinstalling the ZIP and restoring the pinned dependencies reproduced the original files exactly.
+
 ## v0.5 public release candidate
 
 [Per-vehicle results](../Garage2-NCC-source/data/v05-public.csv) · [Integration notes](COMPATIBILITY.md) · [Installation](INSTALL.md)
@@ -33,7 +56,7 @@ The live runs used a populated profile with a save-lock probe. Its existing fitt
 
 The player results cover one appearance per record. They do not cover every color, kit, tire and garage combination. The quest hologram APC offered parts on its red appearance and no options on another appearance. Four destroyed records were already ineligible in the earlier run. Stock registrations are not a count of purchasable cars.
 
-Base-game-only play, driving clearance under steering and compression, and an in-game test on a minimal profile remain unverified. The [official author checker](COMPATIBILITY.md#checking-a-new-build) was unavailable. Recheck the adapter after dependency updates.
+The v0.6 section above covers subsequent driving tests on a minimal profile. The [official author checker](COMPATIBILITY.md#checking-a-new-build) was unavailable. Recheck the adapter after dependency updates.
 
 ## Earlier runs on NCC Lab
 

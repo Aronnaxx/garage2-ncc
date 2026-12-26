@@ -2,14 +2,14 @@
 
 [Back to the project](../README.md) · [Garage setup](https://github.com/CyanideX/GarageWiki#requirements) · [NCC source snapshot](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013)
 
-Use a separate Vortex profile and a disposable save for this release candidate. Back up your saves first. The test configuration uses Cyberpunk 2077 2.51 on PC with Phantom Liberty. A base-game-only installation still needs its own test.
+Use a separate Vortex profile and a disposable save for this beta. Back up your saves first. The test configuration uses Cyberpunk 2077 2.51 on PC with Phantom Liberty. A base-game-only installation still needs its own test.
 
 ## Requirements
 
 1. Install RED4ext 1.31+, redscript, Codeware 1.21+, TweakXL, ArchiveXL and Input Loader. Follow the version requirements for [Garage](https://github.com/CyanideX/GarageWiki#requirements) and [NCC](https://github.com/Aronnaxx/night-city-customs).
 2. Install [XUtils 2](https://www.nexusmods.com/cyberpunk2077/mods/30296), including `xutils.archive`, [Vehicle Core 2](https://www.nexusmods.com/cyberpunk2077/mods/31684) and [Garage 2](https://www.nexusmods.com/cyberpunk2077/mods/30297). The test profile used XUtils 2.0.1, Vehicle Core 2.0.0 and Garage 2.0.0.
 3. Install the four NCC packages built from the [pinned snapshot](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013). These are `NightCityCustoms-v2.99.17.zip`, `VanillaSlots-v0.11.zip`, `VanillaSlotsBoltOns-v0.6.zip` and `VanillaSlotsUniversal-v0.3.zip`. Check the Universal archive size. The tested version is **7,274,496 bytes** and includes 356 fitted meshes. Some earlier packages used the same version number with fewer meshes.
-4. With the game closed, install `Garage2-NCC-Public-v0.5.zip` last. Set it to load **after Night City Customs** and deploy. One file should conflict, `r6/scripts/NightCityCustoms/NCC_VariantData.reds`. Let the expansion win that file. Its smaller lookup functions avoid a crash while building the Galena menu. The catalog entries stay in their original order.
+4. With the game closed, install `Garage2-NCC-Public-v0.6.zip` last. Set it to load **after Night City Customs** and deploy. One file should conflict, `r6/scripts/NightCityCustoms/NCC_VariantData.reds`. Let the expansion win that file. Its smaller lookup functions avoid a crash while building the Galena menu. The catalog entries stay in their original order.
 
 Keep one version of the expansion enabled. Disable previous Garage2-NCC builds and remove their old camera folders through your mod manager. Use the public package only with the specified NCC build. NCC Lab and the public core are separate configurations. A second add-on that also replaces Aftermarket can conflict.
 
@@ -20,6 +20,8 @@ Enable Aftermarket in Garage. Bring an owned car or bike to a supported location
 Use one customization menu per component. The expansion uses Vehicle Core's choices for Garage and leaves existing standalone NCC builds separate. It adds visual choices to existing vehicles. It does not add new cars or change driving physics.
 
 ## Troubleshooting
+
+On the isolated profile, TweakXL reported ambiguous definitions from VanillaSlots for 340 absent vehicle records. None matched a record registered by the expansion. Check the specific record and file before attributing another error to this issue.
 
 | Symptom | What to check |
 | --- | --- |
@@ -41,7 +43,7 @@ Use Python 3.10 or newer. In a directory containing neither checkout, run the fo
 git clone -c core.autocrlf=false https://github.com/Aronnaxx/night-city-customs.git
 git -C night-city-customs checkout 790702d5568e972b951966bbd10e2e226adf7013
 python night-city-customs/NightCityCustoms-source/tools/build_zip.py 2.99.17 0.6 0.11 0.3
-git clone --branch release/v0.5 https://github.com/Aronnaxx/garage2-ncc.git
+git clone --branch release/v0.6 https://github.com/Aronnaxx/garage2-ncc.git
 cd garage2-ncc
 python Garage2-NCC-source/tools/check.py
 python Garage2-NCC-source/tools/test_nexus.py ../night-city-customs

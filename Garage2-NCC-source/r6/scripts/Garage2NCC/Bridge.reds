@@ -47,6 +47,10 @@ public class NccAftermarket extends AftermarketAddon {
 public let nccGarageFit: ref<NccGarageFit>;
 
 @if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
+@addField(VehicleObject)
+public let nccGarageReady: Bool;
+
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
 public abstract class NccGarageCar extends VehicleCar {
   // A later-loading copy of public NCC 2.99.17 can replace the split
   // catalog. Do not enter its oversized switch on a visit or a respawn.
@@ -74,6 +78,7 @@ public abstract class NccGarageCar extends VehicleCar {
     if !VehicleCoreApi.IsCustomizable(v) { visit.context.hasSchema = false; return false; }
     let instances = VehicleInstances.Get();
     if !IsDefined(instances) || !instances.IsActive() { return false; }
+    v.nccGarageReady = true;
     let live = instances.Live(v);
     if !IsDefined(live) {
       live = instances.Track(v);
@@ -118,6 +123,9 @@ public abstract class NccGarageCar extends VehicleCar {
     if !IsDefined(live) { return; }
     let v = live.vehicle;
     if !IsDefined(v) || v.GetRecordID() != this.schema.recordId { return; }
+    // The first VC apply can precede the stock wheel meshes and panel
+    // visibility. Never cache a half-streamed car as the factory layout.
+    if !v.nccGarageReady { return; }
     let memory = NccGarageMemory.Get();
     if !IsDefined(v.nccGarageFit) && (!IsDefined(memory) || !memory.Known(v.GetRecordID())) { return; }
     if !NccGarageCar.CatalogReady() { return; }
@@ -146,7 +154,7 @@ public class NccGarageMemory extends ScriptableSystem {
   private cb func OnVehicle(evt: ref<EntityLifecycleEvent>) {
     let cb = new NccGarageSpawn();
     cb.v = evt.GetEntity() as VehicleObject;
-    GameInstance.GetDelaySystem(GetGameInstance()).DelayCallback(cb, 0.25, false);
+    GameInstance.GetDelaySystem(GetGameInstance()).DelayCallback(cb, 0.50, false);
   }
 }
 
@@ -166,7 +174,15 @@ public class NccGarageSpawn extends DelayCallback {
     NccGarageSettle.Queue(car, 5.00);
     // End installed-only spawn checks
     let system = VehicleInstances.Get();
-    if !IsDefined(system) || !system.IsActive() || IsDefined(system.Live(car)) { return; }
+    if !IsDefined(system) || !system.IsActive() || car.nccGarageReady { return; }
+    car.nccGarageReady = true;
+    // Vehicle Core may already be tracking this car. Request one current
+    // render after streaming, never replay a cached purchase or preview.
+    if IsDefined(system.Live(car)) {
+      let all: array<CName>;
+      system.Refresh(car, all);
+      return;
+    }
     let entry = VehicleInstances.EntryOf(car);
     if IsDefined(entry) && IsDefined(entry.car as NccGarageCar) { system.QueueAttach(car, entry); }
   }

@@ -10,7 +10,7 @@ from package import SRC, FILES, FIT
 from public_ncc import TARGET, FIXED_SHA, split_catalog
 from roster import DATA, fnv
 
-OUTPUT = SRC.parent / "Garage2-NCC-Public-v0.5.zip"
+OUTPUT = SRC.parent / "Garage2-NCC-Public-v0.6.zip"
 SCRIPTS = [p for p in FILES if p != FIT]
 UNIVERSAL = "VanillaSlots-source/universal/archive/pc/mod/VanillaSlotsUniversal.archive"
 
