@@ -1,0 +1,17 @@
+record,version,previews,samples,changes,mismatches,beyond,gaps,maximum,minimum,reversed_pairs,order_diff,batches,undo_diff
+Vehicle.v_standard2_thorton_galena_player,0.3,305,1220,1180,958,514,53,261.3,-58.1,36,0,0,0
+Vehicle.v_standard2_thorton_galena_player,0.4,305,1220,1176,0,0,0,3.7,1.7,36,0,8,0
+Vehicle.v_standard2_thorton_galena_gt_player,0.3,380,1520,1502,1194,598,4,173.5,-111.5,36,0,0,0
+Vehicle.v_standard2_thorton_galena_gt_player,0.4,380,1520,1502,0,0,0,2.0,-1.5,36,0,9,0
+Vehicle.v_standard2_thorton_galena_nomad_player,0.3,227,908,826,641,353,15,181.5,-78.5,36,0,0,0
+Vehicle.v_standard2_thorton_galena_nomad_player,0.4,227,908,762,0,0,0,2.3,-5.1,36,0,8,0
+Vehicle.v_sport2_quadra_type66_player,0.3,210,840,766,350,0,170,12.0,-335.1,36,0,0,0
+Vehicle.v_sport2_quadra_type66_player,0.4,210,840,760,0,0,0,6.3,-5.4,36,0,8,0
+Vehicle.v_sport1_quadra_sport_r7_player,0.3,210,840,802,199,151,48,64.5,-12.0,36,0,0,0
+Vehicle.v_sport1_quadra_sport_r7_player,0.4,210,840,806,0,0,0,7.4,1.9,36,0,8,0
+Vehicle.v_sport1_rayfield_caliburn_player,0.3,202,808,768,8,2,0,15.1,-58.6,36,0,0,0
+Vehicle.v_sport1_rayfield_caliburn_player,0.4,202,808,788,0,0,0,3.4,1.9,36,0,7,0
+Vehicle.v_standard2_makigai_maimai_player,0.3,79,316,300,284,0,120,2.0,-71.8,0,0,0,0
+Vehicle.v_standard2_makigai_maimai_player,0.4,79,316,316,0,0,0,2.0,-6.0,0,0,2,0
+Vehicle.v_standard3_thorton_mackinaw_player,0.3,77,308,291,115,47,40,374.4,-206.2,0,0,0,0
+Vehicle.v_standard3_thorton_mackinaw_player,0.4,77,308,295,0,0,0,6.5,2.0,0,0,2,0

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve the game's tested REDscript bytes across platforms.
+*.reds -text
+*.archive binary
+*.png binary
