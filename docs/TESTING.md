@@ -58,6 +58,8 @@ Saved vehicle views take priority, followed by shop-specific sets and then share
 
 The [original parts sweep](../Garage2-NCC-source/data/validation.csv) covered 1,083 car and 115 motorcycle records. The 86 player records and 211 records using EP1 entity paths overlap. The `status` field tracks the coverage run. The separate `exhaustive_status` field refers to additional runs on 12 records.
 
+In the v0.1 checkout test, Garage charged the quoted €$2,935 for a Type-66 front bumper. Vehicle Core restored the bumper on respawn. Three additional spawns kept the fitted pieces visible and both stock pieces hidden through ten seconds of observation each. The session used a save lock, so this only establishes that the purchase survived respawning within that session.
+
 The v0.4 results cover one observed appearance per player record. Visual inspections sampled specific combinations. No run covered every possible vehicle, part, appearance and garage combination. Driving clearance and saved-game reloads still need separate checks.
 
 ## Reproduce the offline checks
