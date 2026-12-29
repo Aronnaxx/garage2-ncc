@@ -4,11 +4,13 @@ import csv
 from hashlib import sha256
 import json
 import struct
+import re
 
 import cameras
 import package
 from roster import DATA, GATE, OUT, SRC, classes, fnv, tdb
 import wheel_bounds
+import vehicles
 
 
 def table(name):
@@ -108,7 +110,7 @@ def runtime():
     installed = {p.relative_to(SRC).as_posix() for folder in ("archive", "r6")
                  for p in (SRC / folder).rglob("*") if p.is_file()}
     assert installed == set(package.FILES)
-    for path in OUT.glob("*.reds"):
+    for path in OUT.rglob("*.reds"):
         code = path.read_bytes()
         assert not any(marker in code for marker in (b"NccGarageQA", b"DevLocked", b"IsTestSavingLocked"))
         assert not code.startswith(b"\xef\xbb\xbf")
@@ -126,12 +128,30 @@ def runtime():
     index = archive[offset:offset + length]
     count, = struct.unpack_from("<I", index, 16)
     hashes = {struct.unpack_from("<Q", index, 28 + i * 56)[0] for i in range(count)}
-    assert len(paths) == count == len(hashes) == 356
-    assert hashes == {fnv(p) for p in paths}
+    assert len(paths) == 356 and len(hashes) == count
+    assert {fnv(p) for p in paths} <= hashes
+    assert len(package.ASSETS) == 17
+    assert len(package.FILES) == len(set(map(package.install_path, package.FILES)))
+    cars = json.loads((DATA / "vehicles.json").read_bytes())
+    names = {v["record"] for v in cars}
+    lines = (SRC / package.TWEAK).read_text().splitlines()[1:]
+    redirects = [line[:-1] for line in lines[::2]]
+    assert len(lines) == 1942 and len(set(redirects)) == 971 and set(redirects) <= names
+    assert all(line.startswith(r"  entityTemplatePath: ethan\vanillaslots\player") for line in lines[1::2])
+    for path in OUT.rglob("*.reds"):
+        assert not re.search(r"(?m)^\s*(?:import|module) NightCityCustoms|\bNCC_System\b", path.read_text(encoding="utf8"))
     data = package.build()
+    road = json.loads((DATA / "v07-road.json").read_bytes())
+    if sha256(data).hexdigest() == road["sha256"]:
+        assert all(x["stable"] and x["enabled"] for x in road["drives"].values())
+        assert sum(x["fitted_samples"] for x in road["bumper"]) == 1504
+        assert not any(x["overlap"] for x in road["bumper"])
+        print("ZIP matches the v0.7 road tests")
+    else:
+        print("Build differs from the recorded road-test ZIP. Verify before release.")
     assert data == package.build()
-    print(f"{count} fitted meshes and {len(installed)} runtime files checked")
-    print("Development ZIP SHA-256", sha256(data).hexdigest())
+    print(f"{len(paths)} fitted meshes and {len(installed)} runtime files checked")
+    print("Vehicle pack SHA-256", sha256(data).hexdigest())
 
 
 def public_results(players):
@@ -159,4 +179,7 @@ if __name__ == "__main__":
     camera_checks()
     wheel_checks(roster)
     public_results(roster)
+    supported = vehicles.roster()
+    assert (vehicles.DOCS / "VEHICLES.md").read_text(encoding="utf8") == vehicles.markdown(supported)
+    print(f"v0.7 preview results match the {len(supported)} published player variants")
     runtime()

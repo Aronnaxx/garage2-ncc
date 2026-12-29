@@ -1,7 +1,7 @@
 module Garage2NCCQA
 
 import Garage2NCC.*
-import NightCityCustoms.*
+import GarageVehicleParts.*
 import VehicleCore.*
 import VehicleCore.Internal.*
 import VehicleCore.Schema.*
@@ -14,10 +14,10 @@ import Garage.Aftermarket.*
 import Garage.Vehicle.*
 import Garage.UI.*
 
-// Test-only guard for public NCC and Lab. Reject an unrelated game lock.
+// Test-only guard. Reject an unrelated game lock.
 @addMethod(SaveLocksManager)
 public func NccGarageHasTestLock() -> Bool {
-  return ArrayContains(this.m_saveLocks, n"NCCTest");
+  return ArrayContains(this.m_saveLocks, n"GarageVehicleTest");
 }
 
 // Temporary dev project, never included in the installable zip.
@@ -35,9 +35,12 @@ public class NccGarageQA extends ScriptableSystem {
   private let changes: Int32;
 
   public func Safe() -> Bool {
-    let s = NCC_System.Get(this.GetGameInstance());
     let locks = GameInstance.GetScriptableSystemsContainer(this.GetGameInstance()).Get(n"SaveLocksManager") as SaveLocksManager;
-    return IsDefined(s) && IsDefined(locks) && locks.NccGarageHasTestLock() && s.IsTestSavingLocked();
+    return IsDefined(locks) && locks.NccGarageHasTestLock();
+  }
+
+  public func Lock() -> Void {
+    SaveLocksManager.RequestSaveLockAdd(this.GetGameInstance(), n"GarageVehicleTest");
   }
 
   public func Registry() -> String {
@@ -51,7 +54,7 @@ public class NccGarageQA extends ScriptableSystem {
         }
       }
     }
-    return IntToString(count) + "|" + ToString(IsDefined(GarageSystem.Get().Addon(n"aftermarket") as NccAftermarket)) + errors;
+    return IntToString(count) + "|" + ToString(IsDefined(GarageSystem.Get().Addon(n"vanilla_vehicle_support") as VanillaVehicleSupport) && IsDefined(AftermarketAddon.Parts())) + errors;
   }
 
   public func HasTemplate(record: TweakDBID) -> Bool {
@@ -231,6 +234,55 @@ public class NccGarageQA extends ScriptableSystem {
       this.cursor += 1;
     }
     return IntToString(this.cursor) + "|" + IntToString(this.checked) + "|" + IntToString(this.failed) + "|" + IntToString(this.patches) + "|" + IntToString(ArraySize(this.tested)) + "|" + IntToString(this.changes) + "|" + IntToString(ArraySize(this.slots)) + log;
+  }
+
+  public func E2EWheelFaces(vehID: EntityID) -> String {
+    let veh: wref<VehicleObject> = GameInstance.FindEntityByID(this.GetGameInstance(), vehID) as VehicleObject;
+    if !IsDefined(veh) { return ""; }
+    let record: String = NCC_PartsEngine.RecordIdOf(veh);
+    let facts: String = NCC_CrossData.GetCarWheelRow(NCC_PartsEngine.ModelKey(record));
+    let cols: array<String> = StrSplit(facts, "|");
+    if ArraySize(cols) <= 10 { return ""; }
+    let sign: String = cols[10];
+    let positive: Bool = NCC_RimFit.PositiveSide(record, sign);
+    let twin: Bool = false;
+    if StrContains(record, "makigai_tanishi") {
+      let second: ref<IComponent> = veh.FindComponentByName(n"wheel_01_bl_b");
+      twin = IsDefined(second) && second.IsEnabled();
+    }
+    let rims: String = "";
+    let tyres: String = "";
+    for c in veh.GetComponents() {
+      let mc: ref<MeshComponent> = c as MeshComponent;
+      if IsDefined(mc) && mc.IsEnabled() {
+        let nm: String = NameToString(mc.GetName());
+        let rim: Bool = NCC_RimFit.IsRimCompName(nm);
+        if rim && NCC_RimFit.NomadCover(record, nm) { rim = false; }
+        if rim && StrContains(record, "herrera_riptide") && StrEndsWith(nm, "_a_02") { rim = false; }
+        if rim && StrContains(record, "shion_targa") && Equals(nm, "wheel_custom_fl_01") { rim = false; }
+        if rim && StrContains(record, "shion_nomad") && (Equals(nm, "wheel_bl_02") || Equals(nm, "wheel_br_02")
+          || StrContains(nm, "__ext01_wheel_bl_01") || StrContains(nm, "__ext01_wheel_br_01")) { rim = false; }
+        if rim && StrContains(nm, "__ext01_wheel_kurtz_03") { nm += "_fl"; }
+        if rim && StrContains(nm, "columbus__ext01_wheel_quadra66_b2_fl_01") { nm = "wheel_quadra66_bl"; }
+        if rim || NCC_TyreFit.IsTyreCompName(nm) {
+          let inside: Bool = twin && (Equals(nm, "wheel_01_bl_b") || Equals(nm, "wheel_01_br_b"));
+          let edge: Vector3 = NCC_WheelEdges.Edge(NCC_PartsEngine.MeshCompHash(mc), inside ? !positive : positive);
+          let scale: Vector3 = mc.visualScale;
+          let mounted: Float = edge.X * AbsF(scale.X) + edge.Z * 1000.0 * NCC_TyreFit.MountedX(veh, mc);
+          let row: String = nm + "@" + FloatToStringPrec(mounted, 1) + ":" + FloatToStringPrec(edge.Y, 0)
+            + ":" + FloatToStringPrec(scale.Y, 4) + ":" + FloatToStringPrec(edge.Y * AbsF(scale.Y), 1) + ";";
+          if rim { rims += row; } else { tyres += row; }
+          // Report both real openings on the single, shared rear tread.
+          if twin && (Equals(nm, "tire_01_bl_a") || Equals(nm, "tire_01_br_a")) {
+            let inner: Vector3 = NCC_WheelEdges.Edge(NCC_PartsEngine.MeshCompHash(mc), !positive);
+            let depth: Float = inner.X * AbsF(scale.X) + inner.Z * 1000.0 * NCC_TyreFit.MountedX(veh, mc);
+            tyres += nm + "_inside@" + FloatToStringPrec(depth, 1) + ":" + FloatToStringPrec(inner.Y, 0)
+              + ":" + FloatToStringPrec(scale.Y, 4) + ":" + FloatToStringPrec(inner.Y * AbsF(scale.Y), 1) + ";";
+          }
+        }
+      }
+    }
+    return rims + "|" + tyres;
   }
 
   public func Finish() -> Bool {

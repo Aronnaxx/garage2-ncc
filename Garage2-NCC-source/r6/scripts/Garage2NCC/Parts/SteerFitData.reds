@@ -1,0 +1,110 @@
+module GarageVehicleParts
+
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+public class NCC_SteerFitData {
+  public static func Rows() -> array<String> {
+    let rows: array<String>;
+    ArrayPush(rows, "S001|base\\vehicles\\sport\\v_sport1_herrera_outlaw\\entities\\meshes\\v_sport1_herrera_outlaw__int01_stwheel_01.mesh|0.0,0.4,-0.1|29.6|193.0|-155|0");
+    ArrayPush(rows, "S002|ep1\\vehicles\\sport\\v_sport1_herrera_riptide\\entities\\meshes\\v_sport1_herrera_riptide__int01_stwheel_01.mesh|0.4,-79.4,57.1|38.4|179.1|-123|0");
+    ArrayPush(rows, "S003|ep1\\vehicles\\sport\\v_sport1_quadra_sport_r7\\entities\\meshes\\v_sport1_quadra_sport_r7_int01_stwheel_01.mesh|0.1,-1.4,0.4|28.1|191.0|-73|1");
+    ArrayPush(rows, "S004|base\\vehicles\\sport\\v_sport1_quadra_turbo\\entities\\meshes\\v_sport1_quadra_turbo__int01_strwheel_01.mesh|-0.1,17.7,38.4|14.7|178.5|-121|0");
+    ArrayPush(rows, "S005|base\\vehicles\\sport\\v_sport1_rayfield_aerondight\\entities\\meshes\\v_sport1_rayfield_aerondight__int01_stwheel_01.mesh|1.6,-26.2,-2.8|21.8|175.0|-65|0");
+    ArrayPush(rows, "S006|base\\vehicles\\sport\\v_sport1_rayfield_caliburn\\entities\\meshes\\v_sport1_rayfield_caliburn__int01_stwheel_01.mesh|0.1,-8.5,-5.0|26.3|185.0|-126|0");
+    ArrayPush(rows, "S007|ep1\\vehicles\\sport\\v_sport1_villefort_alvarado\\entities\\meshes\\v_sport2_villefort_alvarado_hearse__int01_stwheel_01.mesh|0.0,-9.3,9.2|28.6|192.8|-26|1");
+    ArrayPush(rows, "S008|base\\vehicles\\sport\\v_sport1_yaiba_semimaru\\entities\\meshes\\v_sport1_yaiba_semimaru__int01_stwheel_01.mesh|0.0,33.1,37.4|38.7|195.9|-126|0");
+    ArrayPush(rows, "S009|base\\vehicles\\sport\\v_sport2_mizutani_shion\\entities\\meshes\\v_sport2_mizutani_shion__int01_stwheel_01.mesh|-1.1,13.2,25.0|29.8|186.4|-64|0");
+    ArrayPush(rows, "S010|base\\vehicles\\sport\\v_sport2_mizutani_shion_nomad\\entities\\meshes\\v_sport2_mizutani_shion_nomad__int01_stwheel_01.mesh|-0.3,12.3,8.0|29.6|184.4|-18|0");
+    ArrayPush(rows, "S011|base\\vehicles\\sport\\v_sport2_porsche_911turbo\\entities\\meshes\\v_sport2_porsche_911turbo__int01_stwheel_01.mesh|-0.0,-6.6,-1.2|28.0|184.3|-135|1");
+    ArrayPush(rows, "S012|base\\vehicles\\sport\\v_sport2_porsche_911turbo\\entities\\meshes\\v_sport2_porsche_911turbo__int01_stwheel_02.mesh|-0.1,-4.9,2.3|27.7|185.2|-135|1");
+    ArrayPush(rows, "S013|base\\vehicles\\sport\\v_sport2_quadra_type66\\entities\\meshes\\v_sport2_quadra_type66__int01_stwheel_01.mesh|1.2,11.6,23.9|25.1|184.0|-122|0");
+    ArrayPush(rows, "S014|base\\vehicles\\sport\\v_sport2_quadra_type66_nomad\\entities\\meshes\\v_sport2_quadra_type66_nomad__int01_stwheel_01.mesh|0.0,2.2,-7.4|27.6|186.3|-18|0");
+    ArrayPush(rows, "S015|base\\vehicles\\sport\\v_sport2_villefort_alvarado\\entities\\meshes\\v_sport2_villefort_alvarado__int01_stwheel_01.mesh|0.0,-9.3,9.2|28.6|192.8|-26|1");
+    ArrayPush(rows, "S016|ep1\\vehicles\\sport\\v_sport2_villefort_deleon\\entities\\meshes\\v_sport2_villefort_deleon__int01_stwheel_01.mesh|0.0,4.4,13.3|25.2|182.7|-102|1");
+    ArrayPush(rows, "S017|base\\vehicles\\standard\\v_standard25_mahir_supron\\entities\\meshes\\v_standard25_mahir_supron__int01_stwheel_01.mesh|0.2,1.7,2.5|27.6|177.9|-77|1");
+    ArrayPush(rows, "S018|base\\vehicles\\standard\\v_standard25_thorton_colby_pickup\\entities\\meshes\\v_standard25_thorton_colby_pickup__int01_stwheel_01.mesh|0.0,25.7,8.3|28.3|189.5|-36|1");
+    ArrayPush(rows, "S019|base\\vehicles\\standard\\v_standard25_thorton_colby_pickup_nomad\\entities\\meshes\\v_standard25_thorton_colby_pickup_nomad__int01_stwheel_01.mesh|0.2,4.1,6.6|27.7|186.4|-18|0");
+    ArrayPush(rows, "S020|base\\vehicles\\standard\\v_standard25_thorton_merrimac\\entities\\meshes\\v_standard25_thorton_merrimac__int01_stwheel_01.mesh|0.5,3.8,13.2|27.2|189.1|-77|1");
+    ArrayPush(rows, "S021|base\\vehicles\\standard\\v_standard25_thorton_merrimac\\entities\\meshes\\v_standard25_thorton_merrimac__int01_stwheel_02.mesh|0.5,3.3,12.8|27.0|190.6|-78|1");
+    ArrayPush(rows, "S022|base\\vehicles\\standard\\v_standard25_villefort_columbus\\entities\\meshes\\v_standard25_villefort_columbus__int01_stwheel_01.mesh|0.0,-0.7,1.1|27.2|191.8|-20|1");
+    ArrayPush(rows, "S023|base\\vehicles\\standard\\v_standard2_archer_hella\\entities\\meshes\\v_standard2_archer_hella__int01_stweel_01.mesh|1.5,1.7,-2.4|27.6|185.9|-58|1");
+    ArrayPush(rows, "S024|base\\vehicles\\standard\\v_standard2_archer_quartz\\entities\\meshes\\v_standard2_archer_quartz__int01_stwheel_01.mesh|-4.9,9.2,-4.1|28.2|183.3|-27|1");
+    ArrayPush(rows, "S025|base\\vehicles\\standard\\v_standard2_archer_quartz_nomad\\entities\\meshes\\v_standard2_archer_quartz_nomad__int01_stwheel_01.mesh|-0.0,30.1,1.2|27.4|195.8|-19|0");
+    ArrayPush(rows, "S026|base\\vehicles\\standard\\v_standard2_chevalier_thrax\\entities\\meshes\\v_standard2_chevalier_thrax__int01_stwheel_01.mesh|-0.0,-4.3,2.9|27.6|184.8|-22|1");
+    ArrayPush(rows, "S027|base\\vehicles\\standard\\v_standard2_makigai_maimai\\entities\\meshes\\v_standard2_makigai_maimai__int01_stwheel_01.mesh|0.0,1.0,4.4|27.2|183.5|-173|1");
+    ArrayPush(rows, "S028|ep1\\vehicles\\standard\\v_standard2_mizutani_hozuki\\entities\\meshes\\v_standard2_mizutani_hozuki__int01_stwheel_01.mesh|0.0,-43.6,37.0|24.3|184.3|-169|0");
+    ArrayPush(rows, "S029|base\\vehicles\\standard\\v_standard2_thorton_colby\\entities\\meshes\\v_standard2_thorton_colby__int01_stwheel_01.mesh|0.0,-8.5,-16.8|28.3|189.5|-36|1");
+    ArrayPush(rows, "S030|ep1\\vehicles\\standard\\v_standard2_thorton_colby_kurtz\\entities\\meshes\\v_standard25_thorton_colby_kurtz__int01_stwheel_02.mesh|2.2,33.0,18.7|27.4|186.2|-126|0");
+    ArrayPush(rows, "S031|base\\vehicles\\standard\\v_standard2_thorton_galena\\entities\\meshes\\v_standard2_thorton_galena__int01_stwheel_01.mesh|0.0,-0.7,0.6|27.9|186.4|-38|1");
+    ArrayPush(rows, "S032|base\\vehicles\\standard\\v_standard2_thorton_galena\\entities\\meshes\\v_standard2_thorton_galena_q000__int01_stwheel_01.mesh|0.1,-0.4,0.6|27.8|187.1|-37|1");
+    ArrayPush(rows, "S033|base\\vehicles\\standard\\v_standard2_thorton_galena_nomad\\entities\\meshes\\v_standard2_thorton_galena_nomad__int01_stwheel_01.mesh|0.1,5.3,1.0|27.9|188.5|-19|0");
+    ArrayPush(rows, "S034|base\\vehicles\\standard\\v_standard2_villefort_cortes\\entities\\meshes\\v_standard2_villefort_cortes__int01_swheel_01.mesh|0.0,0.1,1.8|27.1|191.9|-19|1");
+    ArrayPush(rows, "S035|base\\vehicles\\standard\\v_standard3_chevalier_emperor\\entities\\meshes\\v_standard3_chevalier_emperor__int01_stwheel_01.mesh|0.0,-4.5,3.4|28.1|189.5|-22|1");
+    ArrayPush(rows, "S036|ep1\\vehicles\\standard\\v_standard3_mahir_supron_kurtz\\entities\\meshes\\v_standard25_mahir_supron_kurtz__int01_stwheel_kurtz_01.mesh|-2.9,-4.3,28.3|27.5|187.1|-180|0");
+    ArrayPush(rows, "S037|ep1\\vehicles\\standard\\v_standard3_makigai_tanishi\\entities\\meshes\\v_standard3_makigai_tanishi__ext01_stwheel_01.mesh|0.3,3.3,12.6|29.1|199.0|-817|1");
+    ArrayPush(rows, "S038|base\\vehicles\\standard\\v_standard3_militech_hellhound\\entities\\meshes\\v_standard3_militech_hellhound__int01_stwheel_01.mesh|-0.0,-0.5,1.2|27.2|192.5|-107|1");
+    ArrayPush(rows, "S039|base\\vehicles\\standard\\v_standard3_thorton_mackinaw\\entities\\meshes\\v_standard3_thorton_mackinaw__int01_swheel_01.mesh|-0.0,0.1,-2.3|28.6|189.4|-38|1");
+    ArrayPush(rows, "S040|base\\vehicles\\standard\\v_standard3_thorton_mackinaw_nomad\\entities\\meshes\\v_standard3_thorton_mackinaw_nomad__int01_swheel_01.mesh|-0.1,24.7,-8.5|28.3|189.4|-27|1");
+    ArrayPush(rows, "S041|base\\vehicles\\standard\\v_standard3_thorton_mackinaw_suv\\entities\\meshes\\v_standard3_thorton_mackinaw_suv__int01_swheel_01.mesh|-0.0,0.1,-2.3|28.6|189.4|-38|1");
+    ArrayPush(rows, "S042|base\\vehicles\\utility\\v_utility4_chevalier_legatus\\entities\\meshes\\v_utility4_chevalier_centurion__int01_stwheel_01.mesh|-0.0,7.2,-2.2|28.4|189.0|-40|1");
+    ArrayPush(rows, "S043|base\\vehicles\\utility\\v_utility4_kaukaz_bratsk\\entities\\meshes\\v_utility4_kaukaz_bratsk__int01_stwheel_01.mesh|0.0,-0.5,1.2|27.2|192.5|-107|1");
+    ArrayPush(rows, "S044|ep1\\vehicles\\utility\\v_utility4_kaukaz_bratsk\\entities\\meshes\\v_utility4_kaukaz_bratsk__int01_stwheel_02.mesh|0.0,-0.5,1.2|27.2|192.5|-107|1");
+    ArrayPush(rows, "S045|base\\vehicles\\utility\\v_utility4_kaukaz_zeya\\entities\\meshes\\v_utility4_kakauz_zeya__int01_stwheel_01.mesh|-0.0,0.7,0.2|30.9|185.3|-85|1");
+    ArrayPush(rows, "S046|base\\vehicles\\utility\\v_utility4_militech_behemoth\\entities\\meshes\\v_utility4_militech_behemoth__int01_stwheel_01.mesh|4.1,18.4,-9.4|27.7|187.1|-92|1");
+    ArrayPush(rows, "S047|base\\vehicles\\utility\\v_utility4_thorton_bmf\\entities\\meshes\\v_utility4_thorton_mackinaw_monster__int01_swheel_01.mesh|-0.0,-1.9,4.5|28.6|189.4|-38|1");
+    ArrayPush(rows, "S048|ep1\\vehicles\\utility\\v_utilty4_chevalier_centurion\\entities\\meshes\\v_utility4_chevalier_centurion__int01_stwheel_01.mesh|-0.0,7.2,-2.2|28.4|189.0|-40|1");
+    return rows;
+  }
+
+  public static func Blocked() -> array<String> {
+    let rows: array<String>;
+    ArrayPush(rows, "S001|S037");
+    ArrayPush(rows, "S002|S004;S037");
+    ArrayPush(rows, "S003|S037");
+    ArrayPush(rows, "S004|S002;S008;S037");
+    ArrayPush(rows, "S005|S037");
+    ArrayPush(rows, "S006|S037");
+    ArrayPush(rows, "S007|S027;S028;S036;S037");
+    ArrayPush(rows, "S008|S004;S037");
+    ArrayPush(rows, "S009|S037");
+    ArrayPush(rows, "S010|S027;S028;S036;S037");
+    ArrayPush(rows, "S011|S037");
+    ArrayPush(rows, "S012|S037");
+    ArrayPush(rows, "S013|S037");
+    ArrayPush(rows, "S014|S027;S028;S036;S037");
+    ArrayPush(rows, "S015|S027;S028;S036;S037");
+    ArrayPush(rows, "S016|S037");
+    ArrayPush(rows, "S017|S037");
+    ArrayPush(rows, "S018|S037");
+    ArrayPush(rows, "S019|S027;S028;S036;S037");
+    ArrayPush(rows, "S020|S037");
+    ArrayPush(rows, "S021|S037");
+    ArrayPush(rows, "S022|S027;S028;S036;S037");
+    ArrayPush(rows, "S023|S037");
+    ArrayPush(rows, "S024|S036;S037");
+    ArrayPush(rows, "S025|S027;S028;S036;S037");
+    ArrayPush(rows, "S026|S027;S036;S037");
+    ArrayPush(rows, "S027|S037");
+    ArrayPush(rows, "S028|S037");
+    ArrayPush(rows, "S029|S037");
+    ArrayPush(rows, "S030|S037");
+    ArrayPush(rows, "S031|S037");
+    ArrayPush(rows, "S032|S037");
+    ArrayPush(rows, "S033|S027;S036;S037");
+    ArrayPush(rows, "S034|S027;S028;S036;S037");
+    ArrayPush(rows, "S035|S027;S036;S037");
+    ArrayPush(rows, "S036|S037");
+    ArrayPush(rows, "S037|S001;S002;S003;S004;S005;S006;S007;S008;S009;S010;S011;S012;S013;S014;S015;S016;S017;S018;S019;S020;S021;S022;S023;S024;S025;S026;S027;S028;S029;S030;S031;S032;S033;S034;S035;S036;S038;S039;S040;S041;S042;S043;S044;S045;S046;S047;S048");
+    ArrayPush(rows, "S038|S037");
+    ArrayPush(rows, "S039|S037");
+    ArrayPush(rows, "S040|S027;S036;S037");
+    ArrayPush(rows, "S041|S037");
+    ArrayPush(rows, "S042|S037");
+    ArrayPush(rows, "S043|S037");
+    ArrayPush(rows, "S044|S037");
+    ArrayPush(rows, "S045|S037");
+    ArrayPush(rows, "S046|S037");
+    ArrayPush(rows, "S047|S037");
+    ArrayPush(rows, "S048|S037");
+    return rows;
+  }
+}

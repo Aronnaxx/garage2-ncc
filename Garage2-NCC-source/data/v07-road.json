@@ -1,0 +1,136 @@
+{
+  "version": "0.7",
+  "sha256": "fbc0f41a020119ccb82e3d3235db7b6b97be7305d4fa4a59660028518661389c",
+  "drives": {
+    "gal1": {
+      "samples": 142,
+      "driving": 126,
+      "offers": [
+        "ng_xrim_R049_v0",
+        "ng_xtyre_U058"
+      ],
+      "seconds": 6.9738,
+      "speed": 13.0,
+      "up": 1.0,
+      "distance": 50.0,
+      "pairs": {
+        "bl0": [
+          2.0,
+          5.0
+        ],
+        "br0": [
+          2.0,
+          5.0
+        ],
+        "fl0": [
+          2.0,
+          5.0
+        ],
+        "fr0": [
+          2.0,
+          5.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0.2,
+      "slide": 0.24,
+      "steer": 12.9,
+      "travel": 77.9,
+      "diameter_change": 0.0,
+      "width_change": 0.0
+    },
+    "truck1": {
+      "samples": 144,
+      "driving": 127,
+      "offers": [
+        "ng_pro_7"
+      ],
+      "seconds": 6.9514,
+      "speed": 13.0,
+      "up": 0.999,
+      "distance": 57.2,
+      "pairs": {
+        "fl0": [
+          6.0,
+          12.0
+        ],
+        "br0": [
+          12.0,
+          18.0
+        ],
+        "bl0": [
+          2.0,
+          5.0
+        ],
+        "fr0": [
+          6.0,
+          12.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0.1,
+      "slide": 0,
+      "steer": 14.0,
+      "travel": 145.1,
+      "diameter_change": 0.0,
+      "width_change": 0.0
+    },
+    "quad1": {
+      "samples": 141,
+      "driving": 125,
+      "offers": [
+        "ng_bumpers_front_1"
+      ],
+      "seconds": 6.9826,
+      "speed": 13.1,
+      "up": 0.999,
+      "distance": 64.7,
+      "pairs": {
+        "bl0": [
+          -5.0,
+          24.0
+        ],
+        "br0": [
+          -5.0,
+          24.0
+        ],
+        "fl0": [
+          6.0,
+          12.0
+        ],
+        "fr0": [
+          6.0,
+          12.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0,
+      "slide": 0,
+      "steer": 27.3,
+      "travel": 72.5
+    }
+  },
+  "bumper": [
+    {
+      "start": 1.2429,
+      "seconds": 5.799,
+      "fitted_samples": 498,
+      "overlap": 0
+    },
+    {
+      "start": 1.2368,
+      "seconds": 5.7919,
+      "fitted_samples": 503,
+      "overlap": 0
+    },
+    {
+      "start": 1.2137,
+      "seconds": 5.7953,
+      "fitted_samples": 503,
+      "overlap": 0
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def tdb(record):
     return zlib.crc32(record.encode()) | (len(record) << 32)
 
 
-GATE = '@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))'
+GATE = '@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))'
 
 
 def classes(vehicles):

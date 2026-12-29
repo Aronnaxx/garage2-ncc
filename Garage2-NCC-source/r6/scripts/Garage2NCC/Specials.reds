@@ -1,11 +1,11 @@
 module Garage2NCC
 
-@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
-import NightCityCustoms.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+import GarageVehicleParts.*
 
 // These stock exceptions exist in both NCC generations. Keep the adapter
 // independent of the vehicle framework introduced after NCC 2.99.17.
-@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils") && ModuleExists("NightCityCustoms") && ModuleExists("NightCityCustoms.Coop"))
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public abstract class NccGarageStock {
   public static func Structural(v: ref<VehicleObject>, name: String) -> Bool {
     let part = StrLower(name);

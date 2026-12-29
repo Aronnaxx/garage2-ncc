@@ -1,53 +1,34 @@
-# Installing the public build
+# Installing the vehicle pack
 
-[Back to the project](../README.md) · [Garage setup](https://github.com/CyanideX/GarageWiki#requirements) · [NCC source snapshot](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013)
+[Overview](../README.md) · [Supported vehicles](VEHICLES.md) · [Compatibility](COMPATIBILITY.md)
 
-Use a separate Vortex profile and a disposable save for this beta. Back up your saves first. The test configuration uses Cyberpunk 2077 2.51 on PC with Phantom Liberty. A base-game-only installation still needs its own test.
+**v0.7 beta** was tested on PC with Cyberpunk 2077 2.51 and Phantom Liberty installed. The pack includes base-game vehicles. A game without the expansion still needs a separate test. Back up your save and use a separate mod profile for the beta.
 
 ## Requirements
 
-1. Install RED4ext 1.31+, redscript, Codeware 1.21+, TweakXL, ArchiveXL and Input Loader. Follow the version requirements for [Garage](https://github.com/CyanideX/GarageWiki#requirements) and [NCC](https://github.com/Aronnaxx/night-city-customs).
-2. Install [XUtils 2](https://www.nexusmods.com/cyberpunk2077/mods/30296), including `xutils.archive`, [Vehicle Core 2](https://www.nexusmods.com/cyberpunk2077/mods/31684) and [Garage 2](https://www.nexusmods.com/cyberpunk2077/mods/30297). The test profile used XUtils 2.0.1, Vehicle Core 2.0.0 and Garage 2.0.0.
-3. Install the four NCC packages built from the [pinned snapshot](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013). These are `NightCityCustoms-v2.99.17.zip`, `VanillaSlots-v0.11.zip`, `VanillaSlotsBoltOns-v0.6.zip` and `VanillaSlotsUniversal-v0.3.zip`. Check the Universal archive size. The tested version is **7,274,496 bytes** and includes 356 fitted meshes. Some earlier packages used the same version number with fewer meshes.
-4. With the game closed, install `Garage2-NCC-Public-v0.6.zip` last. Set it to load **after Night City Customs** and deploy. One file should conflict, `r6/scripts/NightCityCustoms/NCC_VariantData.reds`. Let the expansion win that file. Its smaller lookup functions avoid a crash while building the Galena menu. The catalog entries stay in their original order.
+1. Follow [CyanideX’s setup instructions](https://github.com/CyanideX/GarageWiki/wiki/#requirements) for RED4ext, redscript, Codeware, ArchiveXL, TweakXL and Input Loader.
+2. Install [XUtils 2](https://www.nexusmods.com/cyberpunk2077/mods/30296) including its archive, [Vehicle Core 2](https://www.nexusmods.com/cyberpunk2077/mods/31684) and [Garage 2](https://www.nexusmods.com/cyberpunk2077/mods/30297).
+3. If upgrading from a test build, disable the old Garage2-NCC adapter and its catalog override. Use a profile without standalone Night City Customs or separate VanillaSlots, BoltOns and Universal packages. The new pack includes its own copies of the required parts and slot data. Overlapping versions can supply the same resources.
 
-Keep one version of the expansion enabled. Disable previous Garage2-NCC builds and remove their old camera folders through your mod manager. Use the public package only with the specified NCC build. NCC Lab and the public core are separate configurations. A second add-on that also replaces Aftermarket can conflict.
+## One add-on file
 
-## In the garage
+Install **Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.zip** in Vortex and deploy. For a manual install, extract the ZIP into the Cyberpunk 2077 folder containing `bin`, `archive` and `r6`. The game must be closed. There is no separate parts download, keybind or catalog conflict rule.
 
-Enable Aftermarket in Garage. Bring an owned car or bike to a supported location, park on the deck and open **Parts**. Pick a category to see what fits your vehicle. Preview a part, then check out or cancel. Choosing **Factory** resets that slot. If a kit still supplies the part, check the kit slot too.
+Leave **Aftermarket** enabled in Garage. Take an owned vehicle from the [list](VEHICLES.md) onto a service deck and open **Parts**. Try a choice, review the preview and cost, then buy it or back out. Use **Factory** to reset a slot. A kit can also supply a part, so check the kit slot if it stays on the vehicle.
 
-Use one customization menu per component. The expansion uses Vehicle Core's choices for Garage and leaves existing standalone NCC builds separate. It adds visual choices to existing vehicles. It does not add new cars or change driving physics.
+If Parts is unavailable, check ownership, Aftermarket, the exact trim and the requirements above. This pack does not grant vehicles. Different appearances can expose different parts.
 
-## Troubleshooting
+## Removal
 
-On the isolated profile, TweakXL reported ambiguous definitions from VanillaSlots for 340 absent vehicle records. None matched a record registered by the expansion. Check the specific record and file before attributing another error to this issue.
-
-| Symptom | What to check |
-| --- | --- |
-| Parts unavailable | If Claim is available, Garage may require ownership first. Repair a damaged vehicle and check the Aftermarket setting. Confirm the core and its companion files are enabled. |
-| The catalog is unavailable | Check the winning copy of `NCC_VariantData.reds` in Vortex. It should contain `Parts_25_Row0`. |
-| A slot is missing | Some vehicle appearances lack the component. An unavailable donor mesh can also remove a choice. |
-| The camera is different | Garage honors saved vehicle and shop-specific cameras before the shared set. Check your saved camera settings. |
-| A rim looks wrong | Record the vehicle, appearance, kit, tire, rim, selection order and garage. Include an angled screenshot and the affected corner in an [issue](https://github.com/Aronnaxx/garage2-ncc/issues). |
-
-## Removing the expansion
-
-Close Cyberpunk. Disable the expansion in Vortex and deploy to restore NCC's original catalog file. Keep your original dependencies in place for saves that used them. For a clean rollback, return to the pre-test profile and save.
+Close the game. In Vortex, disable the pack and redeploy. For manual installs, remove only the files listed in the ZIP under `archive/pc/mod/GarageVanillaVehicles_*`, `r6/scripts/GarageVanillaVehicles/` and `r6/tweaks/GarageVanillaVehicles/`. Restore your pre-test profile and save for a full rollback.
 
 ## Building from source
 
-Use Python 3.10 or newer. In a directory containing neither checkout, run the following commands. The pinned NCC build script produces the four dependencies in its own repository. The expansion build verifies the exact catalog and all 356 fitted resources before creating the public ZIP.
+Use the release/v0.7 checkout and Python 3.10 or later. Run these from the repository root.
 
-```sh
-git clone -c core.autocrlf=false https://github.com/Aronnaxx/night-city-customs.git
-git -C night-city-customs checkout 790702d5568e972b951966bbd10e2e226adf7013
-python night-city-customs/NightCityCustoms-source/tools/build_zip.py 2.99.17 0.6 0.11 0.3
-git clone --branch release/v0.6 https://github.com/Aronnaxx/garage2-ncc.git
-cd garage2-ncc
+```powershell
 python Garage2-NCC-source/tools/check.py
-python Garage2-NCC-source/tools/test_nexus.py ../night-city-customs
-python Garage2-NCC-source/tools/nexus.py ../night-city-customs
+python Garage2-NCC-source/tools/package.py
 ```
 
-Use the `Public` ZIP for this configuration. The development packager `package.py` has a separate purpose. It includes the older fitted archive for NCC Lab installations and leaves the Lab catalog alone.
+The build uses the checked-in assets. It needs no external catalog or second checkout. The installable ZIP appears beside this repository’s README. GitHub’s source download is for development.

@@ -1,27 +1,23 @@
-# How the expansion fits Garage 2
+# How the pack works with Garage
 
-[Installation](INSTALL.md) · [Test results](TESTING.md) · [Garage author guide](https://github.com/CyanideX/GarageWiki#building-for-garage)
+[Installation](INSTALL.md) · [Player vehicles](VEHICLES.md) · [Test coverage](TESTING.md) · [Garage author guide](https://github.com/CyanideX/GarageWiki/wiki/#building-for-garage)
 
-## Vehicle Core discovery
+## Vehicle Core
 
-The [generated classes](../Garage2-NCC-source/r6/scripts/Garage2NCC/Vehicles.reds) inherit from `VehicleCar` through `NccGarageCar`. Their `Build()` methods call `Car()` first with a stable ID, record and real appearance name, then supply the body dimensions. Vehicle Core discovers the classes. We reuse existing vehicles, entity templates and sounds. No new vehicle record, stock appearance archive or Garage location is needed.
+Each record has a [VehicleCar subclass](../Garage2-NCC-source/r6/scripts/Garage2NCC/Vehicles.reds). Its Build method calls Car first, with a stable ID, label, record and stock appearance. Vehicle Core discovers it automatically. Shared appearances also require an exact record match.
 
-The offline checker validates names against the [template data](../Garage2-NCC-source/data/base-looks.json) and [additional appearance evidence](../Garage2-NCC-source/data/additional-looks.csv). Multiple records can share a name. The bridge verifies the active record before it creates a menu.
+Unlike a fixed custom car, a stock model can appear with different panels, wheel mounts and trim. The [parts builder](../Garage2-NCC-source/r6/scripts/Garage2NCC/Fit.reds) inspects the attached vehicle and populates categories for that appearance. Each category has a Factory default. The pack uses Vehicle Core internals for live component access, so updates to Vehicle Core can require a retest. It goes beyond the minimal static car example.
 
-Every runtime declaration and import under `Garage2NCC` has a [module guard](https://github.com/CyanideX/GarageWiki/blob/main/VC-Standalone.md). It checks Vehicle Core 2, Garage Services and Aftermarket, XUtils and NCC. The `NightCityCustoms.Coop` module ships inside the tested NCC core. It distinguishes the full core from a leftover catalog file. No extra co-op download is required.
+## Garage
 
-## Where this differs from a standalone car
+A [visit hook](../Garage2-NCC-source/r6/scripts/Garage2NCC/Bridge.reds) refreshes the available choices when you enter a shop. Garage’s built-in Aftermarket service owns the Parts screens, cart and checkout. Vehicle Core stores selections. Garage supplies the camera views. The pack adjusts shared framing for the duration of the visit and leaves saved and shop-specific cameras alone.
 
-- **Categories depend on the spawned vehicle.** The [fitment code](../Garage2-NCC-source/r6/scripts/Garage2NCC/Fit.reds) creates a category only after finding a valid choice. Each category has a Factory default. It filters patches against the current components and uses NCC for the component changes. A fixed set of `Add*` calls would also list parts absent from some stock appearances.
-- **The add-on replaces Aftermarket.** The [bridge](../Garage2-NCC-source/r6/scripts/Garage2NCC/Bridge.reds) uses Garage's [replacement hook](https://github.com/CyanideX/GarageWiki/blob/main/GC-Services.md#replacing-a-built-in-addon) to prepare the categories before the original service opens. The inherited service still runs the shop. Other vehicles go through its normal path. Avoid enabling two Aftermarket replacements.
-- **Vehicle Core owns the choices.** The adapter remembers which records need a rebuild on attach. It uses `VehicleCore.Internal` to access the live instance and meshes. Those internals are outside the [compatibility guarantee](https://github.com/CyanideX/GarageWiki/blob/main/VC-API.md#the-promise). Retest after updates, even within 2.x.
-- **Garage owns the cameras.** We map categories to Garage's existing points. Shared camera framing changes last for the visit. This build installs no camera data folders.
-- **Only the public catalog changes.** [The build tool](../Garage2-NCC-source/tools/public_ncc.py) accepts a specific NCC 2.99.17 file and splits its large switches into smaller functions. It checks the input, output and ordered part entries. A missing split function disables the adapter's catalog path. This check cannot protect other code calling the original catalog directly.
+The script guards require Vehicle Core, Garage Services, Aftermarket and XUtils. Archive and TweakXL files load separately. If you remove Garage, disable the whole vehicle pack too.
 
-## Checking a new build
+## Compatibility and credits
 
-Run the [offline checks](TESTING.md#reproduce-the-offline-checks) and the [public build](INSTALL.md#building-from-source). When the VehicleCore developer checkout is available, also run `node tools/car_check.js <path-to-Garage2-NCC-source/r6/scripts/Garage2NCC>` from it. The official tool is absent from the public wiki and was unavailable for this candidate.
+The old module name and `nccg_` vehicle IDs stay in place for save continuity. Start from a backup when changing versions. Earlier purchases have not been verified across every upgrade path.
 
-In game, run `Game["VehicleCore.VehicleCoreBridge::Dump;"]()` from the CET console. Inspect the `nccg_` entries for warnings, then test actual Parts menus. Startup diagnostics alone cannot check choices built after a vehicle attaches. CET is a developer diagnostic here.
+The bundled appearance code and assets are adapted from [Aronnaxx’s parts and VanillaSlots work](https://github.com/Aronnaxx/night-city-customs/tree/790702d5568e972b951966bbd10e2e226adf7013). The standalone shops, input bindings, ownership tools and map pins are outside this pack. The ZIP includes no files from Garage, Vehicle Core or XUtils. The parts library is in its own module. Some original part labels retain their maker’s initials.
 
-Check a second car pack, a bike, a shared appearance and a destroyed vehicle. On a disposable save, compare the price with the wallet change, then check recall, a cold reload, Factory reset and removal. For wheel changes, test the two selection orders, steering lock and suspension movement.
+Avoid duplicate definitions of these vehicles and mods that redirect the same entity templates. A successful script compilation alone cannot establish compatibility between two mods changing the same wheel or panel.
