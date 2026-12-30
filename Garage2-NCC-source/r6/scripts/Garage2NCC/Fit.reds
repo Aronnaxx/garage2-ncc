@@ -1,14 +1,28 @@
 module Garage2NCC
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import Garage.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import Garage.Data.*
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import VehicleCore.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import VehicleCore.Schema.*
-import VehicleCore.Internal.*
-import NightCityCustoms.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+import GarageVehicleParts.*
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+public class NccGarageIndex extends IScriptable {
+  public let value: Int32;
+}
+
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public class NccGarageOption extends IScriptable {
+  public static func Key(slot: CName, id: CName) -> Uint64 {
+    return Cast<Uint64>(slot) * 1099511628211ul + Cast<Uint64>(id);
+  }
+
   public let id: CName;
   public let slot: CName;
   public let patches: array<NCC_PartPatch>;
@@ -18,8 +32,9 @@ public class NccGarageOption extends IScriptable {
   public let isPaint: Bool;
 }
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public class NccGarageFit extends IScriptable {
-  public let instance: wref<VehicleInstance>;
+  public let instance: wref<IScriptable>;
   public let components: wref<inkHashMap>;
   public let schema: ref<VehicleSchema>;
   public let model: String;
@@ -34,7 +49,6 @@ public class NccGarageFit extends IScriptable {
   private let byChoice: ref<inkHashMap>;
   private let boltZone: ref<NCC_MenuItem>;
   private let mounts: array<String>;
-  private let spec: ref<NCC_VehicleSpec>;
   private let saved: NCC_SavedCar;
   private let views: array<ref<VehicleSlot>>;
 
@@ -43,12 +57,14 @@ public class NccGarageFit extends IScriptable {
     this.byChoice = new inkHashMap();
     let record = NCC_PartsEngine.RecordIdOf(v);
     this.model = NCC_PartsEngine.ModelKey(record);
-    this.spec = NCC_VehicleRegistry.Get().ResolveForVehicle(v, record);
-    this.wheels = NccGarageWheel.Collect(this, v, this.spec);
+    this.wheels = NccGarageWheel.Collect(this, v);
     let original = NCC_PartsEngine.CaptureOriginalComponents(v);
     this.saved.recordId = v.GetRecordID();
     let catalog = NCC_PartsEngine.LoadFamilyCatalog(this.model);
     let menu = NCC_PartsEngine.BuildMainMenu(v.GetGame(), v, record, original, catalog, this.saved);
+    if v.GetRecordID() == t"Vehicle.v_kaukaz_z71_aras" {
+      ArrayPush(menu, NccGarageStock.Aras());
+    }
     NCC_Names.Tidy(menu);
     let links: array<String>;
     NCC_Links.Apply(menu, record, NameToString(v.GetCurrentAppearanceName()), links);
@@ -200,6 +216,10 @@ public class NccGarageFit extends IScriptable {
           if IsDefined(opt) {
             if !IsDefined(category) {
               let title = byPart ? NCC_PartsEngine.HumanizeCompName(first.compName) : source.label;
+              // Garage sorts visible names alphabetically. Keep the saved slot and choices intact.
+              if Equals(slot, n"ng_pro_builds") { title = "01 · Pro Builds"; }
+              // Both Archer Quartz menus call their Nomad Medium Sensor B category "0".
+              if Equals(slot, n"ng_0") && Equals(title, "0") { title = "Nomad Sensor"; }
               category = car.Part(slot, title, section, source.desc);
               category.vehicleId = this.schema.id;
               if byPart {
@@ -213,10 +233,10 @@ public class NccGarageFit extends IScriptable {
               category.Choice(n"OptionNone", "Factory", "Restore the original components.", 0).Default(n"OptionNone");
               this.GroupView(slot, this.Point(key, it));
             }
-            if !this.byChoice.KeyExist(VC_Pair(VC_Key(slot), VC_Key(opt.id))) {
+            if !this.byChoice.KeyExist(NccGarageOption.Key(slot, opt.id)) {
               category.Choice(opt.id, opt.label, it.desc, Max(0, it.price + NCC_Links.ExtraCost(it, this.saved)));
               ArrayPush(this.options, opt);
-              this.byChoice.Insert(VC_Pair(VC_Key(slot), VC_Key(opt.id)), opt);
+              this.byChoice.Insert(NccGarageOption.Key(slot, opt.id), opt);
               if StrBeginsWith(it.id, "bolt_") {
                 for patch in opt.patches {
                   if !patch.hideComp && NotEquals(patch.meshPath, "") && NCC_BoltPaint.IsSlot(patch.compName) {
@@ -257,8 +277,6 @@ public class NccGarageFit extends IScriptable {
       // into the vehicle's Base slot. Older universal slots retain a donor
       // pose. Only reset the fitted meshes, never generic donor parts.
       if !option.isPaint && this.Baked(p) {
-        p.hasLocalPos = true;
-        p.localPos = new Vector4(0.0, 0.0, 0.0, 1.0);
         p.hasScale = true;
         p.scaleX = 1.0;
         p.scaleY = 1.0;
@@ -268,7 +286,6 @@ public class NccGarageFit extends IScriptable {
         let mounted = this.ShionMount(p.compName);
         if NotEquals(mounted, p.compName) {
           p.compName = mounted;
-          p.hasLocalPos = false;
         }
       }
       let idx = this.Capture(v, p.compName);
@@ -278,9 +295,12 @@ public class NccGarageFit extends IScriptable {
           ArrayPush(this.rejected, key + "|missing|" + p.compName);
           return null;
         }
+      } else if p.hideComp && StrBeginsWith(it.id, "varpro_") && IsDefined(v as BikeObject) && NccGarageStock.Structural(v, p.compName) {
+        // Public NCC treats an omitted fork, handlebar or frame as a
+        // removable accessory. Keep the host structure and fit the rest.
       } else {
         let o: NCC_OrigCompState = this.original[idx];
-        if p.hideComp && IsDefined(this.spec) && this.spec.IsStructuralBase(p.compName) {
+        if p.hideComp && NccGarageStock.Structural(v, p.compName) {
           ArrayPush(this.rejected, key + "|structural|" + p.compName);
           return null;
         }
@@ -425,18 +445,19 @@ public class NccGarageFit extends IScriptable {
     let r: NCC_OrigCompState = this.original[right];
     if !l.wasEnabled || !r.wasEnabled || r.wasEmpty || ResRef.GetHash(l.meshRes) != ResRef.GetHash(r.meshRes) { return; }
     donor.compName = target;
-    donor.hasLocalPos = false;
     ArrayPush(option.patches, donor);
   }
 
   public func Capture(v: ref<VehicleObject>, name: String) -> Int32 {
-    let k = VC_Key(StringToName(name));
-    let hit = this.stock.Get(k) as IntWrapper;
+    let k = Cast<Uint64>(StringToName(name));
+    let hit = this.stock.Get(k) as NccGarageIndex;
     if IsDefined(hit) { return hit.value; }
     let st: NCC_OrigCompState;
     if !NCC_PartsEngine.CaptureComponent(v, name, st) { return -1; }
     let i = ArraySize(this.original);
-    this.stock.Insert(k, IntWrapper.Create(i));
+    let index = new NccGarageIndex();
+    index.value = i;
+    this.stock.Insert(k, index);
     ArrayPush(this.original, st);
     return i;
   }
@@ -471,7 +492,7 @@ public class NccGarageFit extends IScriptable {
     for cat in this.schema.categories {
       let id = ctx.Choice(cat.id);
       if IsNameValid(id) && NotEquals(id, n"OptionNone") {
-        let option = this.byChoice.Get(VC_Pair(VC_Key(cat.id), VC_Key(id))) as NccGarageOption;
+        let option = this.byChoice.Get(NccGarageOption.Key(cat.id, id)) as NccGarageOption;
         if IsDefined(option) {
           if IsNameValid(VehicleCoreApi.GetPreview(this.schema.id, cat.id)) {
             ArrayPush(previews, option);
@@ -511,16 +532,17 @@ public class NccGarageFit extends IScriptable {
           if option.isPaint {
             NCC_Livery.PreviewPatch(v, patch);
           } else {
+            if !NCC_PartsEngine.ApplyPatchToVehicle(v, patch) { ArrayPush(this.errors, patch.compName + "|apply"); }
             if this.Baked(patch) {
               let base = v.FindComponentByName(StringToName(patch.compName)) as MeshComponent;
               if IsDefined(base) {
                 // NCC normally skips sub-0.002 scale changes. Baked
                 // vertices require exact units even on the Caliburn.
                 base.visualScale = new Vector3(1.0, 1.0, 1.0);
+                base.SetLocalPosition(new Vector4(0.0, 0.0, 0.0, 1.0));
                 base.SetLocalOrientation(new Quaternion(0.0, 0.0, 0.0, 1.0));
               }
             }
-            if !NCC_PartsEngine.ApplyPatchToVehicle(v, patch) { ArrayPush(this.errors, patch.compName + "|apply"); }
           }
         }
       }

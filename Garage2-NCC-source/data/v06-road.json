@@ -1,0 +1,252 @@
+{
+  "version": "0.6",
+  "sha256": "76ee79ed9c930964cdd836a885111687c602e23a7acc165bf9e11b338aa10c97",
+  "drives": {
+    "gal1": {
+      "samples": 143,
+      "driving": 126,
+      "offers": [
+        "ng_xrim_R049_v0",
+        "ng_xtyre_U058"
+      ],
+      "seconds": 6.9523,
+      "speed": 13.1,
+      "up": 1.0,
+      "distance": 49.6,
+      "pairs": {
+        "bl0": [
+          2.0,
+          5.0
+        ],
+        "br0": [
+          2.0,
+          5.0
+        ],
+        "fl0": [
+          2.0,
+          5.0
+        ],
+        "fr0": [
+          2.0,
+          5.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0.2,
+      "slide": 0.21,
+      "steer": 12.7,
+      "travel": 77.4,
+      "diameter_change": 0.0,
+      "width_change": 0.0
+    },
+    "gal2": {
+      "samples": 144,
+      "driving": 128,
+      "offers": [
+        "ng_xrim_R049_v0",
+        "ng_xtyre_U058"
+      ],
+      "seconds": 6.964,
+      "speed": 13.2,
+      "up": 0.999,
+      "distance": 55.4,
+      "pairs": {
+        "bl0": [
+          2.0,
+          5.0
+        ],
+        "br0": [
+          2.0,
+          5.0
+        ],
+        "fl0": [
+          2.0,
+          5.0
+        ],
+        "fr0": [
+          2.0,
+          5.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0.2,
+      "slide": 0.21,
+      "steer": 16.2,
+      "travel": 76.0,
+      "diameter_change": 0.0,
+      "width_change": 0.0
+    },
+    "truck0": {
+      "samples": 143,
+      "driving": 126,
+      "offers": [],
+      "seconds": 6.9981,
+      "speed": 13.0,
+      "up": 0.999,
+      "distance": 58.0,
+      "pairs": {
+        "fl0": [
+          6.0,
+          12.0
+        ],
+        "br0": [
+          12.0,
+          18.0
+        ],
+        "bl0": [
+          12.0,
+          18.0
+        ],
+        "fr0": [
+          6.0,
+          12.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0,
+      "slide": 0,
+      "steer": 13.9,
+      "travel": 148.9
+    },
+    "truck1": {
+      "samples": 144,
+      "driving": 127,
+      "offers": [
+        "ng_pro_7"
+      ],
+      "seconds": 6.9584,
+      "speed": 13.0,
+      "up": 0.999,
+      "distance": 57.0,
+      "pairs": {
+        "fl0": [
+          6.0,
+          12.0
+        ],
+        "br0": [
+          12.0,
+          18.0
+        ],
+        "bl0": [
+          2.0,
+          5.0
+        ],
+        "fr0": [
+          6.0,
+          12.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0.2,
+      "slide": 0,
+      "steer": 13.8,
+      "travel": 141.8,
+      "diameter_change": 0.0,
+      "width_change": 0.0
+    },
+    "quad1": {
+      "samples": 144,
+      "driving": 127,
+      "offers": [
+        "ng_bumpers_front_1"
+      ],
+      "seconds": 6.9586,
+      "speed": 13.1,
+      "up": 0.999,
+      "distance": 64.9,
+      "pairs": {
+        "bl0": [
+          -5.0,
+          24.0
+        ],
+        "br0": [
+          -5.0,
+          24.0
+        ],
+        "fl0": [
+          6.0,
+          12.0
+        ],
+        "fr0": [
+          6.0,
+          12.0
+        ]
+      },
+      "stable": true,
+      "enabled": true,
+      "off_axis": 0,
+      "slide": 0,
+      "steer": 14.5,
+      "travel": 73.2
+    }
+  },
+  "spawns": {
+    "v0.5": [
+      {
+        "frames": 417,
+        "fitted": 410,
+        "overlap": 128,
+        "first_fitted_s": 0.8568,
+        "last_sample_s": 5.7909
+      },
+      {
+        "frames": 521,
+        "fitted": 512,
+        "overlap": 156,
+        "first_fitted_s": 0.82,
+        "last_sample_s": 5.799
+      },
+      {
+        "frames": 440,
+        "fitted": 430,
+        "overlap": 159,
+        "first_fitted_s": 0.8107,
+        "last_sample_s": 5.7911
+      }
+    ],
+    "v0.6": [
+      {
+        "frames": 566,
+        "fitted": 513,
+        "overlap": 0,
+        "first_fitted_s": 1.2275,
+        "last_sample_s": 5.7911
+      },
+      {
+        "frames": 565,
+        "fitted": 511,
+        "overlap": 0,
+        "first_fitted_s": 1.2546,
+        "last_sample_s": 5.7976
+      },
+      {
+        "frames": 570,
+        "fitted": 517,
+        "overlap": 0,
+        "first_fitted_s": 1.2225,
+        "last_sample_s": 5.7918
+      },
+      {
+        "frames": 562,
+        "fitted": 509,
+        "overlap": 0,
+        "first_fitted_s": 1.205,
+        "last_sample_s": 5.7995
+      },
+      {
+        "frames": 557,
+        "fitted": 504,
+        "overlap": 0,
+        "first_fitted_s": 1.2795,
+        "last_sample_s": 5.7982
+      }
+    ]
+  },
+  "registered": 1198,
+  "garages": 19,
+  "missing_vanillaslots_targets": 340
+}

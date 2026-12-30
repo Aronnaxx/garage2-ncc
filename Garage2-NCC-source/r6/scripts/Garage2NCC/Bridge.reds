@@ -1,48 +1,72 @@
 module Garage2NCC
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import Garage.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import Garage.Services.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import Garage.Aftermarket.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+import Garage.Vehicle.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import VehicleCore.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import VehicleCore.Schema.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 import VehicleCore.Internal.*
-import NightCityCustoms.*
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+import GarageVehicleParts.*
 
-// Garage 2 explicitly discovers the leaf class of an add-on. Let Aftermarket
-// own the menus, cart, economy and persistence. Resolve fitment before Begin
-// snapshots the categories. No Garage or Vehicle Core script is overwritten.
-public class NccAftermarket extends AftermarketAddon {
+// Prepare appearance-specific choices for the existing Parts counter.
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+public class VanillaVehicleSupport extends GarageAddon {
   private let framing: ref<NccGarageFraming>;
 
+  public func Id() -> CName { return n"vanilla_vehicle_support"; }
+
   public func OnVisitStart(ctx: ref<GarageContext>) -> Void {
+    let parts = AftermarketAddon.Parts();
+    if !IsDefined(parts) { return; }
     let visit = GarageSystem.Get().Visit();
-    if NccGarageCar.Prepare(visit) {
-      this.framing = new NccGarageFraming();
-      this.framing.Open(visit);
-    }
-    super.OnVisitStart(ctx);
+    if !NccGarageCar.Prepare(visit) { return; }
+    // Add-on discovery order is unspecified. Begin refreshes the catalog
+    // before any user input, even when Aftermarket opened first.
+    parts.Begin(visit);
+    this.framing = new NccGarageFraming();
+    this.framing.Open(visit);
   }
 
   public func OnVisitEnd(ctx: ref<GarageContext>) -> Void {
     if IsDefined(this.framing) { this.framing.Close(); }
     this.framing = null;
-    super.OnVisitEnd(ctx);
   }
 }
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 @addField(VehicleObject)
 public let nccGarageFit: ref<NccGarageFit>;
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
+@addField(VehicleObject)
+public let nccGarageReady: Bool;
+
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public abstract class NccGarageCar extends VehicleCar {
   public static func Prepare(visit: ref<GarageVisit>) -> Bool {
     if !IsDefined(visit) || !IsDefined(visit.vehicle) { return false; }
     let v = visit.vehicle;
     let entry = VehicleInstances.EntryOf(v);
     let car = IsDefined(entry) ? entry.car as NccGarageCar : null;
-    if !IsDefined(car) || car.schema.recordId != v.GetRecordID() { return false; }
+    if !IsDefined(car) { return false; }
+    // Never let an appearance shared with a quest vehicle open its catalog.
+    if car.schema.recordId != v.GetRecordID() || !VehicleCoreApi.AtLeast("2.0.0") {
+      visit.context.hasSchema = false;
+      return false;
+    }
     if !VehicleCoreApi.IsCustomizable(v) { visit.context.hasSchema = false; return false; }
     let instances = VehicleInstances.Get();
     if !IsDefined(instances) || !instances.IsActive() { return false; }
+    v.nccGarageReady = true;
     let live = instances.Live(v);
     if !IsDefined(live) {
       live = instances.Track(v);
@@ -87,6 +111,9 @@ public abstract class NccGarageCar extends VehicleCar {
     if !IsDefined(live) { return; }
     let v = live.vehicle;
     if !IsDefined(v) || v.GetRecordID() != this.schema.recordId { return; }
+    // The first VC apply can precede the stock wheel meshes and panel
+    // visibility. Never cache a half-streamed car as the factory layout.
+    if !v.nccGarageReady { return; }
     let memory = NccGarageMemory.Get();
     if !IsDefined(v.nccGarageFit) && (!IsDefined(memory) || !memory.Known(v.GetRecordID())) { return; }
     this.Bind(v, live);
@@ -96,6 +123,7 @@ public abstract class NccGarageCar extends VehicleCar {
 
 // Only remember which records need a rebuild on a fresh spawn. All selections
 // belong to Vehicle Core. Don't build the NCC menu on every passing car.
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public class NccGarageMemory extends ScriptableSystem {
   private persistent let fitted: array<TweakDBID>;
   public static func Get() -> ref<NccGarageMemory> {
@@ -111,12 +139,20 @@ public class NccGarageMemory extends ScriptableSystem {
       .AddTarget(EntityTarget.Type(n"vehicleBaseObject"));
   }
   private cb func OnVehicle(evt: ref<EntityLifecycleEvent>) {
+    let v = evt.GetEntity() as VehicleObject;
+    if !IsDefined(v) || !this.Known(v.GetRecordID()) { return; }
+    // Old saves may remember non-player records. A shared appearance alone
+    // must never opt a traffic or quest vehicle into a parts restore.
+    let registry = VehicleRegistry.Get();
+    let entry = IsDefined(registry) ? registry.EntryForRecord(v.GetRecordID()) : null;
+    if !IsDefined(entry) || !IsDefined(entry.car as NccGarageCar) { return; }
     let cb = new NccGarageSpawn();
-    cb.v = evt.GetEntity() as VehicleObject;
-    GameInstance.GetDelaySystem(GetGameInstance()).DelayCallback(cb, 0.25, false);
+    cb.v = v;
+    GameInstance.GetDelaySystem(GetGameInstance()).DelayCallback(cb, 0.50, false);
   }
 }
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public class NccGarageSpawn extends DelayCallback {
   public let v: wref<VehicleObject>;
   public func Call() -> Void {
@@ -132,13 +168,22 @@ public class NccGarageSpawn extends DelayCallback {
     NccGarageSettle.Queue(car, 5.00);
     // End installed-only spawn checks
     let system = VehicleInstances.Get();
-    if !IsDefined(system) || !system.IsActive() || IsDefined(system.Live(car)) { return; }
+    if !IsDefined(system) || !system.IsActive() || car.nccGarageReady { return; }
+    car.nccGarageReady = true;
+    // Vehicle Core may already be tracking this car. Request one current
+    // render after streaming, never replay a cached purchase or preview.
+    if IsDefined(system.Live(car)) {
+      let all: array<CName>;
+      system.Refresh(car, all);
+      return;
+    }
     let entry = VehicleInstances.EntryOf(car);
     if IsDefined(entry) && IsDefined(entry.car as NccGarageCar) { system.QueueAttach(car, entry); }
   }
 }
 // Begin installed-only spawn checks
 
+@if(ModuleExists("VehicleCore.Internal") && ModuleExists("Garage.Services") && ModuleExists("Garage.Aftermarket") && ModuleExists("XUtils"))
 public class NccGarageSettle extends DelayCallback {
   private let vehicle: wref<VehicleObject>;
 
