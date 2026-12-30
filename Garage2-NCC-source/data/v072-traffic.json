@@ -1,0 +1,63 @@
+{
+  "sha256": "940cb0961a5b75ec6d24f3e05dbfe0abbb7e02ea076da9e6a5f322c4ba7f3254",
+  "baseline": "ce989a8e0f74f6c165b0fc31e24858df2cdc9cc46bf8dedb0046b911748ba05b",
+  "method": "Daytime ambient traffic near Corpo Plaza, 121 polls per run, speed above 1 m/s. Count each entity ID and vehicle record pair once. Flag burnt or wreck appearances or a destroyed vehicle state.",
+  "before": {
+    "moving": 582,
+    "moving_records": 29,
+    "burnt": 24,
+    "destroyed": 0,
+    "parts_bound": 0,
+    "burnt_by_record": {
+      "Vehicle.v_sport1_herrera_riptide_premium": 1,
+      "Vehicle.v_sport1_quadra_sport_r7": 1,
+      "Vehicle.v_sport1_quadra_sport_r7_premium": 1,
+      "Vehicle.v_sport2_mizutani_shion": 3,
+      "Vehicle.v_sport2_quadra_type66_sport": 1,
+      "Vehicle.v_sport2_villefort_deleon_sport": 1,
+      "Vehicle.v_standard25_thorton_merrimac": 1,
+      "Vehicle.v_standard2_chevalier_thrax": 4,
+      "Vehicle.v_standard2_makigai_maimai": 5,
+      "Vehicle.v_standard2_villefort_cortes": 2,
+      "Vehicle.v_standard3_chevalier_emperor": 3,
+      "Vehicle.v_standard3_makigai_tanishi_premium": 1
+    },
+    "nonplayer_stock": 226,
+    "player_slotted_matches": 85,
+    "nonplayer_template_overrides": 886
+  },
+  "after": {
+    "moving": 618,
+    "moving_records": 31,
+    "burnt": 0,
+    "destroyed": 0,
+    "parts_bound": 0,
+    "burnt_by_record": {},
+    "nonplayer_stock": 1112,
+    "player_slotted_matches": 86,
+    "nonplayer_template_overrides": 0
+  },
+  "resampled_affected_records": 12,
+  "registration_count": 86,
+  "menu_matches": 86,
+  "previews_and_resets": 258,
+  "preview_failures": 0,
+  "simulated_restore": {
+    "Vehicle.v_standard25_thorton_merrimac": {
+      "parts_bound": false,
+      "restore_ready": false
+    },
+    "Vehicle.v_standard2_thorton_galena_nomad_locust": {
+      "parts_bound": false,
+      "restore_ready": false
+    },
+    "Vehicle.v_sport2_mizutani_shion": {
+      "parts_bound": false,
+      "restore_ready": false
+    },
+    "Vehicle.v_sport2_quadra_type66_player": {
+      "parts_bound": true,
+      "restore_ready": true
+    }
+  }
+}

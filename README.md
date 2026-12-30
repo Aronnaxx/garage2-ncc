@@ -10,9 +10,11 @@ Customize **71 cars and trucks and 15 motorcycles** at [CyanideX’s Garage](htt
 
 ## One vehicle pack for Garage 2
 
-Install [Garage 2 and its requirements](https://github.com/CyanideX/GarageWiki/wiki/#requirements), then deploy **GarageVehicles-0.7.1.zip** from [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=files). The vehicle pack includes the parts catalog and slot assets. You don't need Night City Customs or separate VanillaSlots downloads. Use a profile without the former adapter and overlapping packs.
+Install [Garage 2 and its requirements](https://github.com/CyanideX/GarageWiki/wiki/#requirements), then deploy **GarageVehicles-0.7.2.zip** from [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=files). The vehicle pack includes the parts catalog and slot assets. You don't need Night City Customs or separate VanillaSlots downloads. Use a profile without the former adapter and overlapping packs.
 
-In **v0.7.1**, find **01 · Pro Builds** first under **Parts → Body**. You can also skip presets and choose each part yourself. For a subtle change, try just the V-Tech Noralee wheels on the Type-66 or the Shion Nomad wing on the MZ2.
+**v0.7.2** fixes [burnt cars in NPC traffic](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=bugs#issue_1205219). Replace the previous pack and restart the game. The add-on now registers only the 86 player variants.
+
+Find **01 · Pro Builds** first under **Parts → Body**. You can also skip presets and choose each part yourself. For a subtle change, try just the V-Tech Noralee wheels on the Type-66 or the Shion Nomad wing on the MZ2.
 
 Leave **Aftermarket** enabled. Garage handles the cameras, shopping cart, prices and checkout. Vehicle Core saves your choices. This is a visual customization pack for existing vehicles. It adds no shop, keybind, vehicle unlock or performance upgrade.
 
@@ -34,7 +36,7 @@ Try a kit or change individual pieces. The Galena G240 offered 10 separate rims 
 
 ## Beta coverage
 
-**v0.7** was tested on PC with Phantom Liberty installed. All 86 player variants passed parts preview and reset checks. The 1,198 registrations also include traffic and quest records. Only the 86 listed variants count toward player support.
+**v0.7** was tested on PC with Phantom Liberty installed. All 86 player variants passed parts preview and reset checks.
 
 Paint, stitching and trim remain experimental. ArchiveXL logged material errors during testing. Inspect the preview before buying. Base-game-only installs and motorcycle wheel alignment still need testing. [See the measurements and open issues](docs/TESTING.md).
 
@@ -42,4 +44,4 @@ Paint, stitching and trim remain experimental. ArchiveXL logged material errors 
 
 CyanideX created Garage, Vehicle Core and XUtils. The [Garage author guide](https://github.com/CyanideX/GarageWiki/wiki/#building-for-garage) explains the car format. Aronnaxx adapted the visual parts and fitting work from [Night City Customs](https://github.com/Aronnaxx/night-city-customs). Cyberpunk 2077 and Phantom Liberty are by CD PROJEKT RED. This is an independent community add-on.
 
-[How the pack works](docs/COMPATIBILITY.md) · [Build the ZIP from this checkout](docs/INSTALL.md#building-from-source) · [Report a problem](https://github.com/Aronnaxx/garage2-ncc/issues)
+[How the pack works](docs/COMPATIBILITY.md) · [Build the ZIP from this checkout](docs/INSTALL.md#building-from-source) · [Report a bug on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=bugs) · [GitHub issues](https://github.com/Aronnaxx/garage2-ncc/issues)

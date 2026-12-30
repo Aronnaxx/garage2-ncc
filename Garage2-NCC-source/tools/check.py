@@ -8,7 +8,7 @@ import re
 
 import cameras
 import package
-from roster import DATA, GATE, OUT, SRC, classes, fnv, tdb
+from roster import DATA, EMPTY_TWEAK, GATE, OUT, SRC, classes, fnv, tdb
 import wheel_bounds
 import vehicles
 
@@ -62,7 +62,7 @@ def registry():
         if row["box_source"] == "Vehicle Core":
             active = ("active_half_width", "active_half_length", "active_half_height", "offset_z")
             assert size == tuple(float(row[field]) for field in active), record
-    print(f"{len(cars)} registrations and {len(cameras.sizes)} body profiles match")
+    print(f"{len(cars)} stock reference records and {len(cameras.sizes)} body profiles match")
     return {car["record"]: car["kind"] for car in cars if car["player"]}
 
 
@@ -106,6 +106,39 @@ def wheel_checks(players):
     print(f"{len(results)} player records, {totals['previews']} wheel previews and 8 comparisons checked")
 
 
+def traffic_checks(cars):
+    # Compare shipped text with the independently tested player list.
+    players = {row["record"] for row in table("v07-players")}
+    assert len(players) == 86 and players == {v["record"] for v in cars if v["player"]}
+    compiled = (OUT / "Vehicles.reds").read_text(encoding="utf8")
+    registered = re.findall(r'this\.Car\(.*?, t"(Vehicle\.[^"]+)"', compiled)
+    assert len(registered) == 86 and set(registered) == players
+    # A player flag alone must not add an untested alias to either list.
+    extra = dict(next(v for v in cars if not v["player"]), player=True)
+    assert classes(cars + [extra]) == classes(cars)
+    tweak = (SRC / package.TWEAK).read_bytes()
+    assert tweak == EMPTY_TWEAK and b"Vehicle." not in tweak
+    lines = re.findall(r'this\.UseSlots\(t"(Vehicle\.[^"]+)", r("[^"]+")\);', compiled)
+    targets = {key: json.loads(value) for key, value in lines}
+    assert len(lines) == 86 and set(targets) == players
+    stock = {v["record"]: v["template"] for v in cars}
+    templates = {fnv(path) for path in stock.values()}
+    shipped = set()
+    for path in (SRC / "archive/pc/mod").glob("*.archive"):
+        with path.open("rb") as archive:
+            assert archive.read(4) == b"RDAR"
+            archive.seek(8)
+            offset, length = struct.unpack("<QI", archive.read(12))
+            archive.seek(offset)
+            index = archive.read(length)
+        count, = struct.unpack_from("<I", index, 16)
+        shipped.update(struct.unpack_from("<Q", index, 28 + i * 56)[0] for i in range(count))
+    assert not templates.intersection(shipped), "An archive replaces a stock vehicle template"
+    for key, target in targets.items():
+        assert target == "ethan\\vanillaslots\\player\\" + stock[key] and fnv(target) in shipped, key
+    print("86 player registrations, 86 player redirects and no stock template replacements")
+
+
 def runtime():
     installed = {p.relative_to(SRC).as_posix() for folder in ("archive", "r6")
                  for p in (SRC / folder).rglob("*") if p.is_file()}
@@ -133,11 +166,7 @@ def runtime():
     assert len(package.ASSETS) == 17
     assert len(package.FILES) == len(set(map(package.install_path, package.FILES)))
     cars = json.loads((DATA / "vehicles.json").read_bytes())
-    names = {v["record"] for v in cars}
-    lines = (SRC / package.TWEAK).read_text().splitlines()[1:]
-    redirects = [line[:-1] for line in lines[::2]]
-    assert len(lines) == 1942 and len(set(redirects)) == 971 and set(redirects) <= names
-    assert all(line.startswith(r"  entityTemplatePath: ethan\vanillaslots\player") for line in lines[1::2])
+    traffic_checks(cars)
     for path in OUT.rglob("*.reds"):
         assert not re.search(r"(?m)^\s*(?:import|module) NightCityCustoms|\bNCC_System\b", path.read_text(encoding="utf8"))
     data = package.build()
@@ -152,10 +181,20 @@ def runtime():
     for key, row in menu["vehicles"].items():
         assert (row["section"], row["id"], row["first"]) == ("body", "ng_pro_builds", "01 · Pro Builds"), key
         assert row["n"] == counts[key]["ng_pro_builds"] + 1, key  # includes Factory
-    if sha256(data).hexdigest() == menu["sha256"]:
-        print("ZIP matches the v0.7.1 in-game menu check for all 86 variants. Road tests used v0.7.")
+    traffic = json.loads((DATA / "v072-traffic.json").read_bytes())
+    assert traffic["baseline"] == menu["sha256"]
+    assert traffic["before"]["burnt"] > 0
+    assert traffic["resampled_affected_records"] == len(traffic["before"]["burnt_by_record"])
+    assert traffic["after"]["moving"] >= 500
+    assert traffic["after"]["nonplayer_stock"] == 1112 and traffic["after"]["player_slotted_matches"] == 86
+    for key in ("burnt", "destroyed", "parts_bound", "nonplayer_template_overrides"):
+        assert traffic["after"][key] == 0, key
+    assert traffic["registration_count"] == traffic["menu_matches"] == 86
+    assert traffic["previews_and_resets"] == 258 and traffic["preview_failures"] == 0
+    if sha256(data).hexdigest() == traffic["sha256"]:
+        print("ZIP matches the v0.7.2 in-game traffic and menu checks. Road tests used v0.7.")
     else:
-        print("Build differs from the recorded v0.7.1 menu test ZIP. Verify before release.")
+        print("Build differs from the v0.7.2 in-game test ZIP. Verify before release.")
     assert data == package.build()
     print(f"{len(paths)} fitted meshes and {len(installed)} runtime files checked")
     print("Vehicle pack SHA-256", sha256(data).hexdigest())
