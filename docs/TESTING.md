@@ -1,4 +1,12 @@
-# What was tested in v0.7
+# Vehicle pack test results
+
+## v0.7.1 menu order
+
+In an isolated game install, we spawned [all 86 supported variants](../Garage2-NCC-source/data/v071-menu.json) one at a time and read the categories in Garage’s first Parts section. Every vehicle returned **Body → 01 · Pro Builds** first. Each choice count matched the v0.7 catalog plus the Factory reset option. The two Archer Quartz menus now label the category containing Nomad Medium Sensor B as **Nomad Sensor**.
+
+Only display labels changed in the installed scripts. The other 74 files match v0.7 byte for byte. This run checked the menu order and counts. The driving and clearance results below are from v0.7.
+
+## v0.7 baseline
 
 [Vehicle support by trim](VEHICLES.md) · [Results by appearance](../Garage2-NCC-source/data/v07-players.csv) · [Available categories](../Garage2-NCC-source/data/v07-choices.json)
 

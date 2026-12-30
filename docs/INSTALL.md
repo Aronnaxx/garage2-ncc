@@ -12,7 +12,7 @@
 
 ## One add-on file
 
-Install **Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.zip** in Vortex and deploy. For a manual install, extract the ZIP into the Cyberpunk 2077 folder containing `bin`, `archive` and `r6`. The game must be closed. There is no separate parts download, keybind or catalog conflict rule.
+Install **GarageVehicles-0.7.1.zip** in Vortex and deploy. Replace v0.7 if upgrading. For a manual install, extract the ZIP into the Cyberpunk 2077 folder containing `bin`, `archive` and `r6`. The game must be closed. There is no separate parts download, keybind or catalog conflict rule.
 
 Leave **Aftermarket** enabled in Garage. Take an owned vehicle from the [list](VEHICLES.md) onto a service deck and open **Parts**. Try a choice, review the preview and cost, then buy it or back out. Use **Factory** to reset a slot. A kit can also supply a part, so check the kit slot if it stays on the vehicle.
 
@@ -24,7 +24,7 @@ Close the game. In Vortex, disable the pack and redeploy. For manual installs, r
 
 ## Building from source
 
-Use the release/v0.7 checkout and Python 3.10 or later. Run these from the repository root.
+Use the release/v0.7.1 checkout and Python 3.10 or later. Run these from the repository root.
 
 ```powershell
 python Garage2-NCC-source/tools/check.py

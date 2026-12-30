@@ -142,13 +142,20 @@ def runtime():
         assert not re.search(r"(?m)^\s*(?:import|module) NightCityCustoms|\bNCC_System\b", path.read_text(encoding="utf8"))
     data = package.build()
     road = json.loads((DATA / "v07-road.json").read_bytes())
-    if sha256(data).hexdigest() == road["sha256"]:
-        assert all(x["stable"] and x["enabled"] for x in road["drives"].values())
-        assert sum(x["fitted_samples"] for x in road["bumper"]) == 1504
-        assert not any(x["overlap"] for x in road["bumper"])
-        print("ZIP matches the v0.7 road tests")
+    assert all(x["stable"] and x["enabled"] for x in road["drives"].values())
+    assert sum(x["fitted_samples"] for x in road["bumper"]) == 1504
+    assert not any(x["overlap"] for x in road["bumper"])
+    menu = json.loads((DATA / "v071-menu.json").read_bytes())
+    counts = json.loads((DATA / "v07-choices.json").read_bytes())
+    assert menu["baseline"] == road["sha256"]
+    assert menu["vehicles"].keys() == counts.keys() and len(counts) == 86
+    for key, row in menu["vehicles"].items():
+        assert (row["section"], row["id"], row["first"]) == ("body", "ng_pro_builds", "01 · Pro Builds"), key
+        assert row["n"] == counts[key]["ng_pro_builds"] + 1, key  # includes Factory
+    if sha256(data).hexdigest() == menu["sha256"]:
+        print("ZIP matches the v0.7.1 in-game menu check for all 86 variants. Road tests used v0.7.")
     else:
-        print("Build differs from the recorded road-test ZIP. Verify before release.")
+        print("Build differs from the recorded v0.7.1 menu test ZIP. Verify before release.")
     assert data == package.build()
     print(f"{len(paths)} fitted meshes and {len(installed)} runtime files checked")
     print("Vehicle pack SHA-256", sha256(data).hexdigest())

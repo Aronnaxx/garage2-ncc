@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 SRC = Path(__file__).resolve().parents[1]
-OUTPUT = SRC.parent / "Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.zip"
+OUTPUT = SRC.parent / "Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.1.zip"
 SCRIPTS = ("Bridge", "Fit", "Framing", "Specials", "Vehicles", "Bounds", "Wheels")
 FIT = "archive/pc/mod/GarageVanillaVehicles_SlotsUniversal.archive"
 TWEAK = "r6/tweaks/GarageVanillaVehicles/player_cars.yaml"

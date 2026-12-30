@@ -216,6 +216,10 @@ public class NccGarageFit extends IScriptable {
           if IsDefined(opt) {
             if !IsDefined(category) {
               let title = byPart ? NCC_PartsEngine.HumanizeCompName(first.compName) : source.label;
+              // Garage sorts visible names alphabetically. Keep the saved slot and choices intact.
+              if Equals(slot, n"ng_pro_builds") { title = "01 · Pro Builds"; }
+              // Both Archer Quartz menus call their Nomad Medium Sensor B category "0".
+              if Equals(slot, n"ng_0") && Equals(title, "0") { title = "Nomad Sensor"; }
               category = car.Part(slot, title, section, source.desc);
               category.vehicleId = this.schema.id;
               if byPart {

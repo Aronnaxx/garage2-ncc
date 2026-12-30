@@ -1,6 +1,20 @@
-# Garage at Scrap
+# Stock, stripped and rebuilt
 
 [Overview](../README.md) · [Vehicle list](VEHICLES.md) · [Test notes](TESTING.md)
+
+![Stock, stripped and rebuilt Type-66, Galena G240 and Colby CX410 Butte, captured from fixed angles](images/v071/bodywork.gif)
+
+Each set starts with a stock vehicle and shows two builds made from individual parts. Reset to the factory setup before switching between builds. [Drag the comparisons on Nexus](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=images) to inspect the changes.
+
+| Vehicle | Stripped | Rebuilt |
+| --- | --- | --- |
+| Quadra Type-66 “Jen Rowley” | Remove the hood and doors. Fit V-Tech Noralee wheels and a Sport R-7 Chimera wing. Paint the remaining panels Pearl White Metallic. | Fit the Badlands bed, Nomad door armour and wheels, Utility Roof Rack, Merrimac Sensor Pod B, riveted over-fenders and Deathrace Rear Bumper Mk.2. Paint it Teal Metallic. |
+| Thorton Galena G240 | Remove the hood, doors and hatch. Fit Quadra Sport Mesh B rims in size 12 with Yaiba Semimaru Sport A tires. | Keep the wheels, fit the front and rear B bumpers, Nomad Hood Mk.2, box flares, Nomad Roof Hatch and Chimera wing. Use Torino Red Metallic and Limo Black tint. |
+| Thorton Colby CX410 Butte | Choose No Hood, No Doors and No Trunk. Fit Pickup Kurtz wheels. | Choose a Kurtz hood and comms array, box flares, Chimera wing, Pickup Nomad wheels, Orange Gloss and Smoke tint. |
+
+**Type-66 paint tip.** Painting the entire car can bring the removed panels back into view. On the white car in the header we painted the body, front bumper, rear bumper and trunk separately.
+
+## Earlier Garage previews at Scrap
 
 These in-game captures show the same owned vehicle before and during a Garage preview. We hid the menu for each comparison and kept it visible for the selection screen. Prices and available choices depend on the vehicle and shop.
 

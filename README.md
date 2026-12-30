@@ -4,13 +4,15 @@ Customize **71 cars and trucks and 15 motorcycles** at [CyanideX’s Garage](htt
 
 [Find your exact vehicle](docs/VEHICLES.md) · [Before and after gallery](docs/GALLERY.md) · [Installation](docs/INSTALL.md) · [Test results](docs/TESTING.md)
 
-![Garage showing Executive 05 on the Herrera Outlaw Weiler at Scrap](docs/images/v07/01-Weiler-menu.png)
+![Orange stock Type-66, white open car with a Chimera wing and teal Badlands bed conversion](docs/images/v071/type66.png)
 
-*Herrera Outlaw “Weiler” from Phantom Liberty, previewing Executive 05 at Scrap. The new finish, front fascia and wheels come together in one build.*
+*One Quadra Type-66 “Jen Rowley” in three configurations. The white car has its hood and doors off. The teal car carries a Badlands bed and Nomad door armour. [See the parts and the other builds](docs/GALLERY.md).*
 
 ## One vehicle pack for Garage 2
 
-Install [Garage 2 and its requirements](https://github.com/CyanideX/GarageWiki/wiki/#requirements), then deploy **Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.zip**. The vehicle pack includes the parts catalog and slot assets. You don't need Night City Customs or separate VanillaSlots downloads. Use a profile without the former adapter and overlapping packs.
+Install [Garage 2 and its requirements](https://github.com/CyanideX/GarageWiki/wiki/#requirements), then deploy **GarageVehicles-0.7.1.zip** from [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42300?tab=files). The vehicle pack includes the parts catalog and slot assets. You don't need Night City Customs or separate VanillaSlots downloads. Use a profile without the former adapter and overlapping packs.
+
+In **v0.7.1**, find **01 · Pro Builds** first under **Parts → Body**. You can also skip presets and choose each part yourself. For a subtle change, try just the V-Tech Noralee wheels on the Type-66 or the Shion Nomad wing on the MZ2.
 
 Leave **Aftermarket** enabled. Garage handles the cameras, shopping cart, prices and checkout. Vehicle Core saves your choices. This is a visual customization pack for existing vehicles. It adds no shop, keybind, vehicle unlock or performance upgrade.
 
