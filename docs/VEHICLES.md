@@ -108,6 +108,6 @@ Base and PL refer to the base game and Phantom Liberty asset folders. The tests 
 
 ## Other records
 
-Vehicle Core registered 1,198 records. The remaining 1,112 include traffic, quest vehicles and aliases. They are outside this tested player list. Registration alone does not grant ownership, unlock a purchase or guarantee a Parts menu.
+Since v0.7.2 the pack registers only the 86 player variants above. The stock reference includes 1,112 other records for regression checks. The pack leaves their vehicle templates alone.
 
-[All registrations](../Garage2-NCC-source/data/vehicles.json) · [Excluded records](../Garage2-NCC-source/data/exclusions.json)
+[Stock reference](../Garage2-NCC-source/data/vehicles.json) · [Excluded records](../Garage2-NCC-source/data/exclusions.json)

@@ -139,8 +139,15 @@ public class NccGarageMemory extends ScriptableSystem {
       .AddTarget(EntityTarget.Type(n"vehicleBaseObject"));
   }
   private cb func OnVehicle(evt: ref<EntityLifecycleEvent>) {
+    let v = evt.GetEntity() as VehicleObject;
+    if !IsDefined(v) || !this.Known(v.GetRecordID()) { return; }
+    // Old saves may remember non-player records. A shared appearance alone
+    // must never opt a traffic or quest vehicle into a parts restore.
+    let registry = VehicleRegistry.Get();
+    let entry = IsDefined(registry) ? registry.EntryForRecord(v.GetRecordID()) : null;
+    if !IsDefined(entry) || !IsDefined(entry.car as NccGarageCar) { return; }
     let cb = new NccGarageSpawn();
-    cb.v = evt.GetEntity() as VehicleObject;
+    cb.v = v;
     GameInstance.GetDelaySystem(GetGameInstance()).DelayCallback(cb, 0.50, false);
   }
 }

@@ -4,12 +4,12 @@ from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from roster import TWEAK
 
 SRC = Path(__file__).resolve().parents[1]
-OUTPUT = SRC.parent / "Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.1.zip"
+OUTPUT = SRC.parent / "Garage-Vanilla-and-Phantom-Liberty-Vehicle-Support-v0.7.2.zip"
 SCRIPTS = ("Bridge", "Fit", "Framing", "Specials", "Vehicles", "Bounds", "Wheels")
 FIT = "archive/pc/mod/GarageVanillaVehicles_SlotsUniversal.archive"
-TWEAK = "r6/tweaks/GarageVanillaVehicles/player_cars.yaml"
 ASSETS = json.loads((SRC / "data/archives.json").read_bytes())
 LIBRARY = (SRC / "data/library.txt").read_text(encoding="utf-8").splitlines()
 FILES = list(ASSETS) + [TWEAK]

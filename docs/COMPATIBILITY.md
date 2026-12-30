@@ -4,7 +4,9 @@
 
 ## Vehicle Core
 
-Each record has a [VehicleCar subclass](../Garage2-NCC-source/r6/scripts/Garage2NCC/Vehicles.reds). Its Build method calls Car first, with a stable ID, label, record and stock appearance. Vehicle Core discovers it automatically. Shared appearances also require an exact record match.
+Only the 86 supported player records are registered. Each one uses its own record to select a slotted template. The player Delamain gets its slots directly, leaving the NPC taxi alone. A matching appearance on another vehicle does not authorize a parts restore.
+
+Each supported record has a [VehicleCar subclass](../Garage2-NCC-source/r6/scripts/Garage2NCC/Vehicles.reds). Its Build method calls Car first, with a stable ID, label, record and stock appearance. Vehicle Core discovers it automatically. Shared appearances also require an exact record match.
 
 Unlike a fixed custom car, a stock model can appear with different panels, wheel mounts and trim. The [parts builder](../Garage2-NCC-source/r6/scripts/Garage2NCC/Fit.reds) inspects the attached vehicle and populates categories for that appearance. Each category has a Factory default. The pack uses Vehicle Core internals for live component access, so updates to Vehicle Core can require a retest. It goes beyond the minimal static car example.
 
